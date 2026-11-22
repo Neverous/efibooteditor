@@ -1637,7 +1637,7 @@
     <message>
         <location filename="../src/efibooteditorcli.cpp" line="73"/>
         <source>System Preparation</source>
-        <translation type="unfinished">Rendszer előkészítés</translation>
+        <translation>Rendszerelőkészítés</translation>
     </message>
     <message>
         <location filename="../src/efibooteditorcli.cpp" line="74"/>
@@ -1648,8 +1648,8 @@
         <location filename="../src/efibooteditorcli.cpp" line="78"/>
         <source>Are you sure you want to save?
 Your EFI configuration will be overwritten!</source>
-        <translation type="unfinished">Are you sure you want to save?
-Your EFI configuration will be overwritten!</translation>
+        <translation>Biztos, hogy menteni szeretne?
+Az EFI-beállítások felülírásra kerülnek!</translation>
     </message>
     <message>
         <location filename="../src/efibooteditorcli.cpp" line="86"/>
@@ -1659,7 +1659,7 @@ Your EFI configuration will be overwritten!</translation>
     <message>
         <location filename="../src/efibooteditorcli.cpp" line="98"/>
         <source>ERROR: %0! %1</source>
-        <translation type="unfinished">ERROR: %0! %1</translation>
+        <translation>HIBA: %0! %1</translation>
     </message>
     <message>
         <location filename="../src/efibooteditorcli.cpp" line="114"/>
