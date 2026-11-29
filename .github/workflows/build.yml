@@ -271,14 +271,40 @@ jobs:
             CMP="compare"
           fi
 
-          mv tests/screenshot.png ${ARTIFACT_VERSION}-ci.png
-          ${CMP} -metric RMSE ${ARTIFACT_VERSION}-ci.png tests/screenshots/${ARTIFACT_VERSION}.png ${ARTIFACT_VERSION}-diff.png || true
-          DIFF=$(${CMP} -metric RMSE ${ARTIFACT_VERSION}-ci.png tests/screenshots/${ARTIFACT_VERSION}.png ${ARTIFACT_VERSION}-diff.png 2>&1 | awk -F'[()]' '{print ($2 > 0.02)}' || true)
+          OS_BASE="${INPUT_OS%%-*}"
+          QT_MAJOR="${QT_VERSION%%.*}"
+          REF_DIR="tests/screenshots"
+
+          CANDIDATES=(
+            "${INPUT_OS}-qt-${QT_VERSION}"
+            "${OS_BASE}-qt-${QT_VERSION}"
+            "${INPUT_OS}-qt-${QT_MAJOR}"
+            "${OS_BASE}-qt-${QT_MAJOR}"
+          )
+
+          ARTIFACT_VERSION=""
+          for candidate in "${CANDIDATES[@]}"; do
+            if [[ -f "${REF_DIR}/${candidate}.png" ]]; then
+              ARTIFACT_VERSION="${candidate}"
+              echo "Using baseline screenshot: ${REF_DIR}/${ARTIFACT_VERSION}.png"
+              break
+            fi
+          done
+
+          if [[ -z "${ARTIFACT_VERSION}" ]]; then
+            echo "::warning::No matching baseline screenshot found for ${INPUT_OS} / Qt ${QT_VERSION}; skipping visual comparison."
+            exit 0
+          fi
+
+          mv tests/screenshot.png "${ARTIFACT_VERSION}-ci.png"
+          ${CMP} -metric RMSE "${ARTIFACT_VERSION}-ci.png" "${REF_DIR}/${ARTIFACT_VERSION}.png" "${ARTIFACT_VERSION}-diff.png" || true
+          DIFF=$(${CMP} -metric RMSE "${ARTIFACT_VERSION}-ci.png" "${REF_DIR}/${ARTIFACT_VERSION}.png" "${ARTIFACT_VERSION}-diff.png" 2>&1 | awk -F'[()]' '{print ($2 > 0.02)}' || true)
           [ "${DIFF}" = "0" ] || exit 255
         shell: bash
         if: inputs.compiler != 'Emscripten'
         env:
-          ARTIFACT_VERSION: ${{ inputs.os }}-qt-${{ matrix.qt-version }}
+          INPUT_OS: ${{ inputs.os }}
+          QT_VERSION: ${{ matrix.qt-version }}
 
       - name: Upload visual diff
         if: ${{ inputs.compiler != 'Emscripten' && steps.visual.outcome == 'failure' }}
@@ -286,8 +312,8 @@ jobs:
         with:
           name: visual-diff-${{ inputs.os }}-qt-${{ matrix.qt-version }}-${{ inputs.compiler }}
           path: |
-            ${{ inputs.os }}-qt-${{ matrix.qt-version }}-ci.png
-            ${{ inputs.os }}-qt-${{ matrix.qt-version }}-diff.png
+            *-ci.png
+            *-diff.png
           retention-days: 5
 
       - name: Package
