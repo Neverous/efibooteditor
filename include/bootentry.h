@@ -1612,9 +1612,6 @@ inline std::unordered_map<QString, std::function<std::optional<ANY>(const QJsonO
         reader(Controller),
         reader(Bmc),
         reader(Acpi),
-        // Old ACPI subtype:
-        {"ACPI/HID", [](const auto &obj) -> std::optional<ANY>
-            { return Acpi::fromJSON(obj); }},
         reader(Expanded),
         reader(Adr),
         reader(Nvdimm),
@@ -1652,21 +1649,24 @@ inline std::unordered_map<QString, std::function<std::optional<ANY>(const QJsonO
         reader(Hd),
         reader(CdRom),
         reader(FilePath),
-        // Old FilePath subtype:
-        {"MEDIA/FILE", [](const auto &obj) -> std::optional<ANY>
-            { return FilePath::fromJSON(obj); }},
         reader(Protocol),
         reader(FirmwareFile),
         reader(FirmwareVolume),
         reader(RelativeOffsetRange),
         reader(RamDisk),
         reader(BootSpecification),
-        // Old BootSpecification subtype:
-        {"BIOS/BIOS_BOOT_SPECIFICATION", [](const auto &obj) -> std::optional<ANY>
-            { return BootSpecification::fromJSON(obj); }},
         reader(Vendor),
         reader(End),
         reader(Unknown),
+        // Old ACPI subtype:
+        {"ACPI/HID", [](const auto &obj) -> std::optional<ANY>
+            { return Acpi::fromJSON(obj); }},
+        // Old FilePath subtype:
+        {"MEDIA/FILE", [](const auto &obj) -> std::optional<ANY>
+            { return FilePath::fromJSON(obj); }},
+        // Old BootSpecification subtype:
+        {"BIOS/BIOS_BOOT_SPECIFICATION", [](const auto &obj) -> std::optional<ANY>
+            { return BootSpecification::fromJSON(obj); }},
     };
 #undef reader
 }

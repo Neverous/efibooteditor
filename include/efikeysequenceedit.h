@@ -28,7 +28,7 @@ public:
     EFIKeySequenceEdit(const EFIKeySequenceEdit &) = delete;
     EFIKeySequenceEdit &operator=(const EFIKeySequenceEdit &) = delete;
 
-    const EFIKeySequence &keySequence() const { return _keySequence; }
+    const EFIKeySequence &keySequence() const ATTR_LIFETIMEBOUND { return _keySequence; }
     qsizetype maximumSequenceLength() const { return _maximumSequenceLength; }
 
     void setClearButtonEnabled(bool enable) { lineEdit->setClearButtonEnabled(enable); }

@@ -82,7 +82,7 @@ public:
 
     void clear();
 
-    const QVector<BootEntry> &getEntries() const { return entries; }
+    const QVector<BootEntry> &getEntries() const ATTR_LIFETIMEBOUND { return entries; }
 
 private:
     bool appendRow(const BootEntry &data, const QModelIndex &parent = QModelIndex());

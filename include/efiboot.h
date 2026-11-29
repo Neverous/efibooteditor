@@ -1078,9 +1078,9 @@ inline std::optional<Type> deserialize(const void *data, size_t data_size)
 template <class Type>
 inline size_t serialize(Raw_data &output, const Type &value)
 {
-    size_t pos = output.size();
-    output.resize(pos + sizeof(value));
-    memcpy(&output[pos], &value, sizeof(value));
+    static_assert(std::is_trivially_copyable_v<Type>);
+    const auto *bytes = reinterpret_cast<const typename Raw_data::value_type *>(&value);
+    output.insert(output.end(), bytes, bytes + sizeof(value));
     return sizeof(value);
 }
 
@@ -1109,11 +1109,10 @@ inline std::optional<std::string> deserialize<std::string>(const void *data, siz
 template <>
 inline size_t serialize(Raw_data &output, const std::string &value)
 {
-    size_t bytes = (value.size() + 1) * sizeof(std::string::value_type);
-    size_t pos = output.size();
-    output.resize(pos + bytes);
-    memcpy(&output[pos], value.c_str(), bytes);
-    return bytes;
+    size_t count = (value.size() + 1) * sizeof(std::string::value_type);
+    const auto *bytes = reinterpret_cast<const typename Raw_data::value_type *>(value.c_str());
+    output.insert(output.end(), bytes, bytes + count);
+    return count;
 }
 
 template <>
@@ -1128,11 +1127,10 @@ inline std::optional<std::wstring> deserialize<std::wstring>(const void *data, s
 template <>
 inline size_t serialize(Raw_data &output, const std::wstring &value)
 {
-    size_t bytes = (value.size() + 1) * sizeof(std::wstring::value_type);
-    size_t pos = output.size();
-    output.resize(pos + bytes);
-    memcpy(&output[pos], value.c_str(), bytes);
-    return bytes;
+    size_t count = (value.size() + 1) * sizeof(std::wstring::value_type);
+    const auto *bytes = reinterpret_cast<const typename Raw_data::value_type *>(value.c_str());
+    output.insert(output.end(), bytes, bytes + count);
+    return count;
 }
 
 template <>
@@ -1147,11 +1145,10 @@ inline std::optional<std::u16string> deserialize(const void *data, size_t data_s
 template <>
 inline size_t serialize(Raw_data &output, const std::u16string &value)
 {
-    size_t bytes = (value.size() + 1) * sizeof(std::u16string::value_type);
-    size_t pos = output.size();
-    output.resize(pos + bytes);
-    memcpy(&output[pos], value.c_str(), bytes);
-    return bytes;
+    size_t count = (value.size() + 1) * sizeof(std::u16string::value_type);
+    const auto *bytes = reinterpret_cast<const typename Raw_data::value_type *>(value.c_str());
+    output.insert(output.end(), bytes, bytes + count);
+    return count;
 }
 
 template <class Type, class Size_fn, class Advance_fn>
@@ -1187,7 +1184,7 @@ inline std::optional<std::vector<Type>> deserialize_list(const void *data, size_
         {
             return sizeof(Type);
         },
-        [](const void *ptr, size_t)
+        [](const void *ptr ATTR_LIFETIMEBOUND, size_t)
         {
             return advance_bytes(ptr, sizeof(const Type));
         });
@@ -3456,7 +3453,7 @@ inline std::optional<Load_option> deserialize(const void *data, size_t data_size
             auto size = efidp_node_size(static_cast<const_efidp>(ptr));
             return static_cast<size_t>(size);
         },
-        [](const void *ptr, size_t bytes_left) -> const void *
+        [](const void *ptr ATTR_LIFETIMEBOUND, size_t bytes_left) -> const void *
         {
             auto dp = static_cast<const_efidp>(ptr);
             ssize_t size = efidp_node_size(dp);

@@ -318,6 +318,8 @@ if(WIN32)
     target_compile_options(${PROJECT_NAME}-core PUBLIC
         # C4371: 'classname': layout of class may have changed from a previous version of the compiler due to better packing of member 'member'
         /wd4371
+        # C4702: unreachable code (in qt 6.12.1) FIXME
+        /wd4702
         # C4710: 'function' : function not inlined
         /wd4710 # Needed for RELEASE builds
         # C4711: function 'function' selected for inline expansion

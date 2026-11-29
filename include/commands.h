@@ -21,7 +21,7 @@ class SetEFIBootDataValueCommand: public QUndoCommand
     Type value;
 
 public:
-    SetEFIBootDataValueCommand(EFIBootData &data_, const QString &name_, PropertyPtr property_, SignalPtr signal_, const Type &value_, QUndoCommand *parent = nullptr)
+    SetEFIBootDataValueCommand(EFIBootData &data_ ATTR_LIFETIMEBOUND, const QString &name_, PropertyPtr property_, SignalPtr signal_, const Type &value_, QUndoCommand *parent = nullptr)
         : QUndoCommand(tr("Change %1 to \"%2\"").arg(name_).arg(value_), parent)
         , data{data_}
         , name{name_}
@@ -84,7 +84,7 @@ private:
     int index;
 
 public:
-    InsertRemoveBootEntryCommand(BootEntryListModel &model_, const QString &description, const QModelIndex &index_parent_, int index_, const BootEntry &entry_, QUndoCommand *parent = nullptr);
+    InsertRemoveBootEntryCommand(BootEntryListModel &model_ ATTR_LIFETIMEBOUND, const QString &description, const QModelIndex &index_parent_, int index_, const BootEntry &entry_, QUndoCommand *parent = nullptr);
     InsertRemoveBootEntryCommand(const InsertRemoveBootEntryCommand &) = delete;
     InsertRemoveBootEntryCommand &operator=(const InsertRemoveBootEntryCommand &) = delete;
 
@@ -132,7 +132,7 @@ class MoveBootEntryCommand: public QUndoCommand
     int destination_index;
 
 public:
-    MoveBootEntryCommand(BootEntryListModel &model_, const QModelIndex &source_parent_, int source_index_, const QModelIndex &destination_parent_, int destination_index_, QUndoCommand *parent = nullptr);
+    MoveBootEntryCommand(BootEntryListModel &model_ ATTR_LIFETIMEBOUND, const QModelIndex &source_parent_, int source_index_, const QModelIndex &destination_parent_, int destination_index_, QUndoCommand *parent = nullptr);
     MoveBootEntryCommand(const MoveBootEntryCommand &) = delete;
     MoveBootEntryCommand &operator=(const MoveBootEntryCommand &) = delete;
 
@@ -157,7 +157,7 @@ class SetBootEntryValueCommand: public QUndoCommand
     Type value;
 
 public:
-    SetBootEntryValueCommand(BootEntryListModel &model_, const QModelIndex &index_, const QString &name_, PropertyPtr property_, const Type &value_, QUndoCommand *parent = nullptr)
+    SetBootEntryValueCommand(BootEntryListModel &model_ ATTR_LIFETIMEBOUND, const QModelIndex &index_, const QString &name_, PropertyPtr property_, const Type &value_, QUndoCommand *parent = nullptr)
         : QUndoCommand{"", parent}
         , model{model_}
         , title{model_.entries.at(index_.row()).getTitle()}
@@ -222,7 +222,7 @@ class ChangeOptionalDataFormatCommand: public QUndoCommand
     BootEntry::OptionalDataFormat value;
 
 public:
-    ChangeOptionalDataFormatCommand(BootEntryListModel &model_, const QModelIndex &index_, const BootEntry::OptionalDataFormat &value_, QUndoCommand *parent = nullptr);
+    ChangeOptionalDataFormatCommand(BootEntryListModel &model_ ATTR_LIFETIMEBOUND, const QModelIndex &index_, const BootEntry::OptionalDataFormat &value_, QUndoCommand *parent = nullptr);
     ChangeOptionalDataFormatCommand(const ChangeOptionalDataFormatCommand &) = delete;
     ChangeOptionalDataFormatCommand &operator=(const ChangeOptionalDataFormatCommand &) = delete;
 
@@ -244,7 +244,7 @@ private:
     int row;
 
 public:
-    InsertRemoveBootEntryFilePathCommand(BootEntryListModel &model_, const QString &description, const QModelIndex &index_, int row_, const FilePath::ANY &file_path_, QUndoCommand *parent = nullptr);
+    InsertRemoveBootEntryFilePathCommand(BootEntryListModel &model_ ATTR_LIFETIMEBOUND, const QString &description, const QModelIndex &index_, int row_, const FilePath::ANY &file_path_, QUndoCommand *parent = nullptr);
     InsertRemoveBootEntryFilePathCommand(const InsertRemoveBootEntryFilePathCommand &) = delete;
     InsertRemoveBootEntryFilePathCommand &operator=(const InsertRemoveBootEntryFilePathCommand &) = delete;
 
@@ -289,7 +289,7 @@ private:
     int row;
 
 public:
-    SetBootEntryFilePathCommand(BootEntryListModel &model_, const QModelIndex &index_, int row_, const FilePath::ANY &value_, QUndoCommand *parent = nullptr);
+    SetBootEntryFilePathCommand(BootEntryListModel &model_ ATTR_LIFETIMEBOUND, const QModelIndex &index_, int row_, const FilePath::ANY &value_, QUndoCommand *parent = nullptr);
     SetBootEntryFilePathCommand(const SetBootEntryFilePathCommand &) = delete;
     SetBootEntryFilePathCommand &operator=(const SetBootEntryFilePathCommand &) = delete;
 
@@ -309,7 +309,7 @@ class MoveBootEntryFilePathCommand: public QUndoCommand
     int destination_row;
 
 public:
-    MoveBootEntryFilePathCommand(BootEntryListModel &model_, const QModelIndex &index_, int source_row_, int destination_row_, QUndoCommand *parent = nullptr);
+    MoveBootEntryFilePathCommand(BootEntryListModel &model_ ATTR_LIFETIMEBOUND, const QModelIndex &index_, int source_row_, int destination_row_, QUndoCommand *parent = nullptr);
     MoveBootEntryFilePathCommand(const MoveBootEntryFilePathCommand &) = delete;
     MoveBootEntryFilePathCommand &operator=(const MoveBootEntryFilePathCommand &) = delete;
 
@@ -329,7 +329,7 @@ private:
     int index;
 
 public:
-    InsertRemoveHotKeyCommand(HotKeyListModel &model_, const QString &description, const QModelIndex &index_parent_, int index_, const HotKey &entry_, QUndoCommand *parent = nullptr);
+    InsertRemoveHotKeyCommand(HotKeyListModel &model_ ATTR_LIFETIMEBOUND, const QString &description, const QModelIndex &index_parent_, int index_, const HotKey &entry_, QUndoCommand *parent = nullptr);
     InsertRemoveHotKeyCommand(const InsertRemoveHotKeyCommand &) = delete;
     InsertRemoveHotKeyCommand &operator=(const InsertRemoveHotKeyCommand &) = delete;
 
@@ -379,7 +379,7 @@ class SetHotKeyValueCommand: public QUndoCommand
     Type value;
 
 public:
-    SetHotKeyValueCommand(HotKeyListModel &model_, const QModelIndex &index_, const QString &name_, PropertyPtr property_, const Type &value_, QUndoCommand *parent = nullptr)
+    SetHotKeyValueCommand(HotKeyListModel &model_ ATTR_LIFETIMEBOUND, const QModelIndex &index_, const QString &name_, PropertyPtr property_, const Type &value_, QUndoCommand *parent = nullptr)
         : QUndoCommand{"", parent}
         , model{model_}
         , index{index_}
@@ -443,7 +443,7 @@ private:
     EFIKeySequence value;
 
 public:
-    SetHotKeyKeysCommand(HotKeyListModel &model_, const QModelIndex &index_, const EFIKeySequence &value_, QUndoCommand *parent = nullptr);
+    SetHotKeyKeysCommand(HotKeyListModel &model_ ATTR_LIFETIMEBOUND, const QModelIndex &index_, const EFIKeySequence &value_, QUndoCommand *parent = nullptr);
     SetHotKeyKeysCommand(const SetHotKeyKeysCommand &) = delete;
     SetHotKeyKeysCommand &operator=(const SetHotKeyKeysCommand &) = delete;
 

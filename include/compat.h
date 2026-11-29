@@ -39,6 +39,12 @@ typedef SSIZE_T ssize_t;
 #define ATTR_WARN_UNUSED_RESULT __attribute__((__warn_unused_result__))
 #endif
 
+#if defined(__cplusplus) && defined(__clang__)
+#define ATTR_LIFETIMEBOUND [[clang::lifetimebound]]
+#else
+#define ATTR_LIFETIMEBOUND
+#endif
+
 /* Windows compatibility */
 #if defined(_WIN32)
 #include <Windows.h>
@@ -226,7 +232,7 @@ using add_const_t = typename std::conditional_t<std::is_pointer_v<Type>, std::ad
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wunsafe-buffer-usage"
 #endif
-inline const void *advance_bytes(const void *ptr, size_t bytes)
+inline const void *advance_bytes(const void *ptr ATTR_LIFETIMEBOUND, size_t bytes)
 {
     return STATIC_CAST(const void *)(STATIC_CAST(const uint8_t *)(ptr) + bytes);
 }

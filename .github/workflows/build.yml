@@ -106,7 +106,7 @@ jobs:
       - name: Install Emscripten
         uses: emscripten-core/setup-emsdk@4528d102f7230f0e7b276855c01ea1159be0e984
         with:
-          version: 4.0.7
+          version: 5.0.5
           no-cache: true
         if: inputs.compiler == 'Emscripten'
 
@@ -337,3 +337,4 @@ jobs:
             echo "::error::Tests failed."
           fi
           exit 255
+        shell: bash

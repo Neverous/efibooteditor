@@ -529,7 +529,7 @@ auto FilePathDialog::toFilePath() const -> FilePath::ANY
 struct FilePathVisitor
 {
     FilePathDialog *parent;
-    explicit FilePathVisitor(FilePathDialog *parent_)
+    explicit FilePathVisitor(FilePathDialog *parent_ ATTR_LIFETIMEBOUND)
         : parent{parent_}
     {
     }
