@@ -34,6 +34,7 @@ set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED TRUE)
 set(CMAKE_C_STANDARD_REQUIRED TRUE)
 set(CMAKE_DEBUG_POSTFIX "d")
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME Program)
 set(MACOSX_BUNDLE_BUNDLE_NAME ${PROJECT_NAME_CAPITALIZED})
@@ -396,6 +397,12 @@ if(NOT EMSCRIPTEN)
     add_subdirectory(tests)
 endif()
 
+if(UNIX AND NOT APPLE AND NOT EMSCRIPTEN)
+    set_target_properties(${PROJECT_NAME} PROPERTIES
+        INSTALL_RPATH "$ORIGIN/../${CMAKE_INSTALL_LIBDIR}"
+    )
+endif()
+
 # Packaging
 if(WIN32)
     install(TARGETS ${PROJECT_NAME}
@@ -440,12 +447,6 @@ else()
         install(PROGRAMS misc/run-${PROJECT_NAME}
             DESTINATION ${CMAKE_INSTALL_BINDIR}
             COMPONENT Desktop
-        )
-        install(PROGRAMS misc/run-${PROJECT_NAME}
-            DESTINATION .
-            RENAME AppRun
-            COMPONENT AppImage
-            EXCLUDE_FROM_ALL
         )
         install(FILES misc/${PROJECT_NAME_CAPITALIZED}.desktop
             DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/applications
@@ -547,6 +548,7 @@ else()
             DESTINATION .
             COMPONENT Runtime
             USE_SOURCE_PERMISSIONS
+            PATTERN "bin/${PROJECT_NAME}" EXCLUDE
         )
     endif()
 endif()
@@ -611,10 +613,10 @@ else()
     set(CPACK_PROJECT_CONFIG_FILE "${CMAKE_SOURCE_DIR}/cmake/CPackLinux.cmake")
 
     set(CPACK_DEBIAN_PACKAGE_NAME ${PROJECT_NAME_CAPITALIZED})
-    #set(CPACK_DEBIAN_COMPRESSION_TYPE "zstd") Not supported on current Debian Bullseye
+    set(CPACK_DEBIAN_COMPRESSION_TYPE "zstd")
     set(CPACK_DEBIAN_PACKAGE_SECTION "admin")
     set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
-    #set(CPACK_ARCHIVE_COMPONENT_INSTALL ON)
+    set(CPACK_ARCHIVE_COMPONENT_INSTALL ON)
     set(CPACK_DEB_COMPONENT_INSTALL ON)
     set(CPACK_COMPONENTS_GROUPING ALL_COMPONENTS_IN_ONE)
 
@@ -635,6 +637,23 @@ else()
     endif()
 
     set(CPACK_APPIMAGE_NO_APPSTREAM ON)
+    if(UNIX AND NOT APPLE AND NOT EMSCRIPTEN)
+        install(CODE "
+        if(\"\$ENV{CPACK_APPIMAGE}\" STREQUAL \"1\")
+                set(_appdir \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}\")
+                file(MAKE_DIRECTORY \"\${_appdir}\")
+                file(COPY_FILE
+                    \"${CMAKE_SOURCE_DIR}/misc/run-${PROJECT_NAME}\"
+                    \"\${_appdir}/AppRun\")
+                file(CHMOD \"\${_appdir}/AppRun\"
+                    PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE
+                                GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE)
+                file(COPY_FILE
+                    \"${CMAKE_SOURCE_DIR}/misc/${PROJECT_NAME_CAPITALIZED}.png\"
+                    \"\${_appdir}/.DirIcon\")
+            endif()
+        ")
+    endif()
 endif()
 
 # Built from GitHub actions
@@ -643,6 +662,7 @@ if(NOT ("$ENV{BUILD_OS}" STREQUAL ""))
 endif()
 
 set(CPACK_PACKAGE_FILE_NAME "${PROJECT_NAME_CAPITALIZED}-v${FULL_VERSION}-${CPACK_PACKAGE_TARGET_OS_NAME}-qt-${Qt${QT_VERSION_MAJOR}_VERSION}")
+set(CPACK_ARCHIVE_ALL_FILE_NAME ${CPACK_PACKAGE_FILE_NAME})
 
 include(CPackComponent)
 cpack_add_component(Program
