@@ -7,15 +7,15 @@ requires-python = ">=3.14"
 dependencies = [
     "beautifulsoup4>=4.15.0",
     "jinja2>=3.1.6",
-    "pyyaml>=6.0.2",
+    "pyyaml>=6.0.4",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "ruff>=0.16.10",
-    "ty>=0.0.85",
+    "ruff>=0.17.6",
+    "ty>=0.0.107",
     "types-beautifulsoup4>=4.12.0.20250516",
-    "types-pyyaml>=6.0.12.20260906",
+    "types-pyyaml>=6.0.12.20261122",
 ]
 
 [tool.setuptools.packages.find]
