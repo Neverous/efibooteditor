@@ -202,9 +202,11 @@ bool EFIKeySequence::toEFIKeyOption(EFIBoot::efi_boot_key_data &key_data, std::v
     key_data.options.sys_req_pressed = shift_state.contains(Qt::Key_SysReq);
 
     key_data.options.input_key_count = static_cast<uint32_t>(keys.size()) & 0x3;
+    std::vector<EFIBoot::efi_input_key> efi_keys;
     for(const auto &key: keys)
-        keys_.push_back(key.toEFIInputKey());
+        efi_keys.push_back(key.toEFIInputKey());
 
+    keys_ = efi_keys;
     return true;
 }
 

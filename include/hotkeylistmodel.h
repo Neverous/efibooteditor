@@ -76,7 +76,7 @@ public:
 
     void clear();
 
-    const QVector<HotKey> &getEntries() const { return entries; }
+    const QVector<HotKey> &getEntries() const ATTR_LIFETIMEBOUND { return entries; }
 
 private:
     bool appendRow(const HotKey &data, const QModelIndex &parent = QModelIndex());
