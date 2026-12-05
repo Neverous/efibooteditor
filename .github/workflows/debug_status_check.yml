@@ -2,12 +2,6 @@ name: Debug build status check
 
 on:
   pull_request_target:
-  workflow_call:
-    inputs:
-      sha:
-        description: 'The newly created commit SHA'
-        required: true
-        type: string
 
 jobs:
   check:
