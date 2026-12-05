@@ -13,6 +13,7 @@ jobs:
   check-qt-updates:
     name: Check Qt updates
     runs-on: ubuntu-slim
+    environment: qt-update
 
     permissions:
       actions: read
@@ -89,7 +90,7 @@ jobs:
             --title 'ci: update Qt versions in CI' \
             --body 'Updates Qt versions in CI to newest ones.' \
             --head "EFIBootEditorBot:qt-update" \
-            --base master || echo "PR already exists"
+            --base master || echo "::notice::PR already exists"
 
         env:
           GITHUB_TOKEN: ${{ secrets.BOT_ACCESS_TOKEN }}

@@ -49,7 +49,8 @@ EFIBootEditor::EFIBootEditor(const std::optional<tstring> &efi_error_message, QW
                                  "<p>The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.</p>"
                                  "<p>License: <a href='https://www.gnu.org/licenses/lgpl.html'>GNU LGPL Version 3</a></p>"
                                  "<p>On Linux uses <a href='https://github.com/rhboot/efivar'>efivar</a> for EFI variables access.</p>"
-                                 "<p>Uses Tango Icons as fallback icons.</p>")
+                                 "<p>Uses Tango Icons as fallback icons.</p>"
+                                 "<p>Free code signing provided by <a href='https://about.signpath.io/'>SignPath.io</a>, certificate by <a href='https://signpath.org/'>SignPath Foundation</a>.</p>")
             .arg(PROJECT_HOMEPAGE_URL));
 
     ui->boot_entries_list->setModel(&data.boot_entries_list_model);

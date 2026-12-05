@@ -23,7 +23,7 @@ jobs:
             "/repos/${{ github.repository }}/actions/workflows/debug.yml/runs?head_sha=${SHA}" \
             --jq '.total_count')
 
-          echo "Scheduled runs for debug.yml: ${RUN_COUNT}"
+          echo "::notice::Scheduled runs for debug.yml: ${RUN_COUNT}"
           echo "count=${RUN_COUNT}" >> $GITHUB_OUTPUT
 
       - name: Set Debug build status as skipped
