@@ -113,43 +113,295 @@ jobs:
       build-config: RelWithDebInfo
       version: ${{ github.ref_type == 'tag' && github.ref_name || github.sha }}
 
-  upload-assets:
-    name: Upload release assets
+  prepare-assets:
+    name: Prepare release assets
     if: github.ref_type == 'tag'
     needs: [build-linux, build-windows, build-macos, build-wasm]
     runs-on: ubuntu-slim
+    environment: signing
     permissions:
       attestations: write
-      contents: write
       id-token: write
+      actions: read
+      contents: read
 
     steps:
       - name: Download all artifacts
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
+          pattern: EFIBootEditor-*
           path: artifacts
 
       - name: Prepare assets for release
-        id: prepare
         run: |
-          mkdir -p dist
+          mkdir -p dist unsigned
 
           find artifacts -type f -name "EFIBootEditor-*" | while read -r file; do
-            filename=$(basename "$file")
-            dir_name=$(basename "$(dirname "$file")")
-            metadata=$(echo "$dir_name" | sed -E 's/EFIBootEditor-[^-]+-(.*)+$/\1/')
-            ext=$(echo "$filename" | sed -E "s/EFIBootEditor-.+[0-9]//")
+            filename=$(basename "${file}")
+            dir_name=$(basename "$(dirname "${file}")")
+            metadata=$(echo "${dir_name}" | sed -E 's/EFIBootEditor-[^-]+-(.*)$/\1/')
+            ext=$(echo "${filename}" | sed -E "s/EFIBootEditor-.+[0-9]//")
 
-            new_name="EFIBootEditor-${{ github.ref_name }}-${metadata}${ext}"
-            echo "Renaming $filename to $new_name"
-            mv -v "$file" "dist/$new_name"
+            new_name="EFIBootEditor-${GITHUB_REF_NAME}-${metadata}${ext}"
+            if [[ "${metadata}" == *windows-* ]] && [[ ${ext} == .zip || ${ext} == .msi ]]; then
+              target_dir="unsigned"
+            else
+              target_dir="dist"
+            fi
+
+            echo "::group::${metadata}${ext} -> ${target_dir}"
+            echo "::notice::Renaming ${filename} to ${target_dir}/${new_name}"
+            mv -v "${file}" "${target_dir}/${new_name}"
+            echo "::endgroup::"
           done
         shell: bash
+
+      - name: Attest unsigned release assets
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        with:
+          subject-path: unsigned/EFIBootEditor-*
+
+      - name: Upload assets for code signing with SignPath
+        id: unsigned-assets
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: unsigned-assets
+          path: unsigned/*
+          retention-days: 1
+
+      - name: Sign assets with SignPath
+        uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          github-artifact-id: ${{ steps.unsigned-assets.outputs.artifact-id }}
+          organization-id: ${{ secrets.SIGNPATH_ORGANIZATION_ID }}
+          output-artifact-directory: dist/
+          project-slug: "efibooteditor"
+          signing-policy-slug: "release-signing"
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 3600
 
       - name: Attest release assets
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
         with:
           subject-path: dist/EFIBootEditor-*
+
+      - name: Upload release assets
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: release-assets
+          path: dist/*
+          retention-days: 1
+
+  verify-assets:
+    name: Verify release assets
+    if: github.ref_type == 'tag'
+    needs: [prepare-assets]
+    runs-on: windows-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Download unsigned assets
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: unsigned-assets
+          path: unsigned
+
+      - name: Download signed assets
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: release-assets
+          path: signed
+
+      - name: Verify signed
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $unsignedDir = (Resolve-Path "./unsigned").Path
+          $signedDir = (Resolve-Path "./signed").Path
+          $tempDir = (New-Item -ItemType Directory -Path "./tmp" -Force).FullName
+          $hasError = $false
+          $expectedThumbprint = $env:SIGNPATH_CERT_THUMBPRINT
+
+          $signtool = Get-Command signtool.exe -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source
+          if (-not $signtool) {
+            $signtool = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin" -Filter "signtool.exe" -Recurse -ErrorAction SilentlyContinue |
+              Sort-Object FullName -Descending |
+              Select-Object -First 1 -ExpandProperty FullName
+          }
+          if (-not $signtool) {
+            throw "signtool.exe not found"
+          }
+
+          function Assert-ValidSignature([string]$Path) {
+            $sig = Get-AuthenticodeSignature -FilePath $Path
+            if ($sig.Status -ne 'Valid') {
+              Write-Host "::error::Invalid or missing signature on $Path (Status: $($sig.Status))"
+              return $false
+            }
+            if ($expectedThumbprint -and ($sig.SignerCertificate.Thumbprint -ne $expectedThumbprint)) {
+              Write-Host "::error::Unexpected thumbprint on $Path (Got: $($sig.SignerCertificate.Thumbprint), Expected: $expectedThumbprint)"
+              return $false
+            }
+            return $true
+          }
+
+          function Assert-SignedBinaryMatches([string]$OrigPath, [string]$SignedPath, [string]$Label) {
+            if (-not (Assert-ValidSignature -Path $SignedPath)) {
+              return $false
+            }
+
+            $strippedPath = Join-Path $tempDir ("stripped_" + [Guid]::NewGuid().ToString("N") + [IO.Path]::GetExtension($SignedPath))
+            Copy-Item -Path $SignedPath -Destination $strippedPath -Force
+
+            & $signtool remove /s $strippedPath | Out-Null
+            if ($LASTEXITCODE -ne 0) {
+              Write-Host "::error::signtool remove failed for $Label (exit code $LASTEXITCODE)"
+              Remove-Item -Path $strippedPath -Force -ErrorAction SilentlyContinue
+              return $false
+            }
+
+            $origHash = (Get-FileHash -Algorithm SHA256 -Path $OrigPath).Hash
+            $strippedHash = (Get-FileHash -Algorithm SHA256 -Path $strippedPath).Hash
+            Remove-Item -Path $strippedPath -Force -ErrorAction SilentlyContinue
+
+            if ($origHash -ne $strippedHash) {
+              Write-Host "::error::Hash mismatch after stripping signature for $Label (orig=$origHash, stripped=$strippedHash)"
+              return $false
+            }
+
+            Write-Host "::notice::Verified signed binary: $Label ($origHash)"
+            return $true
+          }
+
+          function Assert-RawFileMatches([string]$OrigPath, [string]$SignedPath, [string]$Label) {
+            $origHash = (Get-FileHash -Algorithm SHA256 -Path $OrigPath).Hash
+            $signedHash = (Get-FileHash -Algorithm SHA256 -Path $SignedPath).Hash
+            if ($origHash -ne $signedHash) {
+              Write-Host "::error::Hash mismatch for $Label (orig=$origHash, signed=$signedHash)"
+              return $false
+            }
+            Write-Host "::notice::Verified unchanged file: $Label ($origHash)"
+            return $true
+          }
+
+          Write-Host "::group::Checking MSI installers"
+          $msis = Get-ChildItem -Path $signedDir -Filter "*-windows-*.msi" -Recurse
+          foreach ($msi in $msis) {
+            $relPath = $msi.FullName.Substring((Get-Item $signedDir).FullName.Length).TrimStart('\')
+            $origMsi = Join-Path $unsignedDir $relPath
+            if (-not (Test-Path $origMsi)) {
+              Write-Host "::error::Missing unsigned counterpart for $relPath"
+              $hasError = $true
+              continue
+            }
+
+            if (-not (Assert-ValidSignature -Path $msi.FullName)) {
+              $hasError = $true
+              continue
+            }
+
+            $guid = [Guid]::NewGuid().ToString("N")
+            $origExtract = (New-Item -ItemType Directory -Path (Join-Path $tempDir "msi_orig_$guid") -Force).FullName
+            $signedExtract = (New-Item -ItemType Directory -Path (Join-Path $tempDir "msi_signed_$guid") -Force).FullName
+
+            $p1 = Start-Process -FilePath "msiexec.exe" -ArgumentList "/a `"$origMsi`" /qn TARGETDIR=`"$origExtract`"" -Wait -NoNewWindow -PassThru
+            $p2 = Start-Process -FilePath "msiexec.exe" -ArgumentList "/a `"$($msi.FullName)`" /qn TARGETDIR=`"$signedExtract`"" -Wait -NoNewWindow -PassThru
+            if ($p1.ExitCode -ne 0 -or $p2.ExitCode -ne 0) {
+              Write-Host "::error::msiexec extraction failed for $relPath (exit codes: $($p1.ExitCode), $($p2.ExitCode))"
+              $hasError = $true
+              continue
+            }
+
+            $origFiles = Get-ChildItem -Path $origExtract -File -Recurse | Where-Object { $_.Extension -ne ".msi" } | ForEach-Object { $_.FullName.Substring($origExtract.Length) -replace '^[^\\]+\\', '' } | Sort-Object
+            $signedFiles = Get-ChildItem -Path $signedExtract -File -Recurse | Where-Object { $_.Extension -ne ".msi" } | ForEach-Object { $_.FullName.Substring($signedExtract.Length) -replace '^[^\\]+\\', '' } | Sort-Object
+
+            if ((Compare-Object $origFiles $signedFiles).Count -ne 0) {
+              Write-Host "::error::Extracted MSI file list differs for $relPath"
+              $hasError = $true
+            } else {
+              foreach ($f in $signedFiles) {
+                 $leafName = Split-Path -Leaf $f
+                 if ($leafName -eq "efibooteditor.exe") {
+                   $ok = Assert-SignedBinaryMatches -OrigPath (Join-Path $origExtract $f) -SignedPath (Join-Path $signedExtract $f) -Label "$relPath\$f"
+                 } else {
+                   $ok = Assert-RawFileMatches -OrigPath (Join-Path $origExtract $f) -SignedPath (Join-Path $signedExtract $f) -Label "$relPath\$f"
+                 }
+                 if (-not $ok) { $hasError = $true }
+              }
+            }
+          }
+
+          Write-Host "::endgroup::"
+          Write-Host "::group::Checking ZIP packages"
+          $zips = Get-ChildItem -Path $signedDir -Filter "*-windows-*.zip" -Recurse
+          foreach ($zip in $zips) {
+            $relPath = $zip.FullName.Substring((Get-Item $signedDir).FullName.Length).TrimStart('\')
+            $origZip = Join-Path $unsignedDir $relPath
+            if (-not (Test-Path $origZip)) {
+              Write-Host "::error::Missing unsigned archive for $relPath"
+              $hasError = $true
+              continue
+            }
+
+            $guid = [Guid]::NewGuid().ToString("N")
+            $origUnpack = (New-Item -ItemType Directory -Path (Join-Path $tempDir "zip_orig_$guid") -Force).FullName
+            $signedUnpack = (New-Item -ItemType Directory -Path (Join-Path $tempDir "zip_signed_$guid") -Force).FullName
+
+            & 7z x $origZip "-o$origUnpack" -y | Out-Null
+            if ($LASTEXITCODE -ne 0) { Write-Host "::error::7z failed extracting $origZip"; $hasError = $true; continue }
+
+            & 7z x $zip.FullName "-o$signedUnpack" -y | Out-Null
+            if ($LASTEXITCODE -ne 0) { Write-Host "::error::7z failed extracting $($zip.FullName)"; $hasError = $true; continue }
+
+            $origEntries = Get-ChildItem -Path $origUnpack -File -Recurse | ForEach-Object { $_.FullName.Substring($origUnpack.Length) -replace '^[^\\]+\\', '' } | Sort-Object
+            $signedEntries = Get-ChildItem -Path $signedUnpack -File -Recurse | ForEach-Object { $_.FullName.Substring($signedUnpack.Length) -replace '^[^\\]+\\', '' } | Sort-Object
+
+            if ((Compare-Object $origEntries $signedEntries).Count -ne 0) {
+              Write-Host "::error::Archive file list differs for $relPath"
+              $hasError = $true
+              continue
+            }
+
+            foreach ($entry in $signedEntries) {
+              $origItem = Join-Path $origUnpack $entry
+              $signedItem = Join-Path $signedUnpack $entry
+              $leafName = Split-Path -Leaf $entry
+
+              if ($leafName -eq "efibooteditor.exe") {
+                $ok = Assert-SignedBinaryMatches -OrigPath $origItem -SignedPath $signedItem -Label "$relPath\$entry"
+              } else {
+                $ok = Assert-RawFileMatches -OrigPath $origItem -SignedPath $signedItem -Label "$relPath\$entry"
+              }
+              if (-not $ok) { $hasError = $true }
+            }
+          }
+
+          Write-Host "::endgroup::"
+          if ($hasError) {
+            Write-Host "::error::Signed artifact verification failed."
+            exit 1
+          }
+
+          Write-Host "::notice::All signed artifacts verified successfully."
+        env:
+          SIGNPATH_CERT_THUMBPRINT: ${{ vars.SIGNPATH_CERT_THUMBPRINT }}
+
+  upload-assets:
+    name: Upload release assets
+    if: github.ref_type == 'tag'
+    needs: [prepare-assets, verify-assets]
+    runs-on: ubuntu-slim
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: release-assets
+          path: dist
 
       - name: Upload assets to release
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3
@@ -160,8 +412,9 @@ jobs:
   winget-update:
     name: Update version in winget
     if: github.ref_type == 'tag'
-    needs: upload-assets
+    needs: [upload-assets]
     runs-on: windows-latest
+    environment: winget
     strategy:
       fail-fast: false
       matrix:
@@ -174,4 +427,6 @@ jobs:
       - name: Create PR in winget-pkgs repository
         run: |
           iwr https://aka.ms/wingetcreate/latest -OutFile wingetcreate.exe
-          .\wingetcreate.exe update EFIBootEditor.EFIBootEditor -u https://github.com/Neverous/efibooteditor/releases/download/${{ github.ref_name }}/EFIBootEditor-${{ github.ref_name }}-${{ matrix.os }}-qt-${{ matrix.qt-version }}-${{ matrix.compiler }}.msi -v $Env:GITHUB_REF_NAME.Substring(1) -t ${{ secrets.BOT_ACCESS_TOKEN }} --submit
+          .\wingetcreate.exe update EFIBootEditor.EFIBootEditor -u https://github.com/Neverous/efibooteditor/releases/download/$Env:GITHUB_REF_NAME/EFIBootEditor-$Env:GITHUB_REF_NAME-${{ matrix.os }}-qt-${{ matrix.qt-version }}-${{ matrix.compiler }}.msi -v $Env:GITHUB_REF_NAME.Substring(1) -t $Env:WINGET_TOKEN --submit
+        env:
+          WINGET_TOKEN: ${{ secrets.BOT_ACCESS_TOKEN }}

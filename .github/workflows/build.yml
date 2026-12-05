@@ -286,7 +286,7 @@ jobs:
           for candidate in "${CANDIDATES[@]}"; do
             if [[ -f "${REF_DIR}/${candidate}.png" ]]; then
               ARTIFACT_VERSION="${candidate}"
-              echo "Using baseline screenshot: ${REF_DIR}/${ARTIFACT_VERSION}.png"
+              echo "::notice::Using baseline screenshot: ${REF_DIR}/${ARTIFACT_VERSION}.png"
               break
             fi
           done
