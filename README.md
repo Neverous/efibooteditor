@@ -37,6 +37,11 @@ Options:
 
 See [INSTALL](INSTALL.md) instructions.
 
+## Code Signing
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+See the [Code signing policy](CODESIGN.md) for signing scope, release approval roles, and privacy notes.
+
 ## Localization
 
 You can help localize this project on [Weblate](https://hosted.weblate.org/engage/efibooteditor/).
