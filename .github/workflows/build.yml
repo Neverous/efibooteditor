@@ -46,7 +46,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Set up ccache
-        uses: hendrikmuhs/ccache-action@e91f31892a1d1b8c44424b1a94c0b7f52d337168
+        uses: hendrikmuhs/ccache-action@c8eb9d11a6190c4bad1cf7dbe822b648672895ae
         with:
           key: ${{ inputs.os }}-${{ inputs.compiler }}-${{ inputs.build-config }}-${{ matrix.qt-version }}-${{ hashFiles('**/*.c', '**/*.cpp', '**/*.h', '**/*.ui', '**/CMakeLists.txt', 'CMakePresets.json', 'icons.qrc', 'vcpkg.json', 'windows.manifest', 'windows.rc') }}
           restore-keys: |
@@ -58,7 +58,7 @@ jobs:
           append-timestamp: false
 
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934
+        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3
         with:
           languages: cpp
           queries: security-and-quality
@@ -348,7 +348,7 @@ jobs:
           path: build/${{ inputs.build-config }}/dist/EFIBootEditor-*
 
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934
+        uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3
         if: ${{ inputs.build-config == 'Debug' && inputs.compiler != 'Emscripten' }}
         continue-on-error: true
 
