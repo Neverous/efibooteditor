@@ -379,6 +379,19 @@
     </message>
 </context>
 <context>
+    <name>ChangeOptionalDataFormatCommand</name>
+    <message>
+        <location filename="../src/commands.cpp" line="193"/>
+        <source>Change %1 entry &quot;%2&quot; %3 to &quot;%4&quot;</source>
+        <translation type="unfinished">變更 %1 條目「%2」的 %3 為「%4」</translation>
+    </message>
+    <message>
+        <location filename="../src/commands.cpp" line="193"/>
+        <source>Optional data</source>
+        <translation type="unfinished">選擇性資料</translation>
+    </message>
+</context>
+<context>
     <name>EFIBootData</name>
     <message>
         <location filename="../src/efibootdata.cpp" line="111"/>
@@ -746,7 +759,7 @@
     </message>
     <message>
         <location filename="../src/form/efibooteditor.ui" line="71"/>
-        <location filename="../src/efibooteditor.cpp" line="446"/>
+        <location filename="../src/efibooteditor.cpp" line="447"/>
         <source>Boot</source>
         <translation>啟動</translation>
     </message>
@@ -765,7 +778,7 @@
     </message>
     <message>
         <location filename="../src/form/efibooteditor.ui" line="133"/>
-        <location filename="../src/efibooteditor.cpp" line="449"/>
+        <location filename="../src/efibooteditor.cpp" line="450"/>
         <source>Driver</source>
         <translation>驅動程式</translation>
     </message>
@@ -784,7 +797,7 @@
     </message>
     <message>
         <location filename="../src/form/efibooteditor.ui" line="195"/>
-        <location filename="../src/efibooteditor.cpp" line="452"/>
+        <location filename="../src/efibooteditor.cpp" line="453"/>
         <source>System Preparation</source>
         <translation>系統準備工作</translation>
     </message>
@@ -803,7 +816,7 @@
     </message>
     <message>
         <location filename="../src/form/efibooteditor.ui" line="257"/>
-        <location filename="../src/efibooteditor.cpp" line="455"/>
+        <location filename="../src/efibooteditor.cpp" line="456"/>
         <source>Platform Recovery</source>
         <translation>平台修復</translation>
     </message>
@@ -1481,55 +1494,61 @@
         <translation>正在進行…</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="95"/>
+        <location filename="../src/efibooteditor.cpp" line="48"/>
+        <source>&lt;p&gt;&lt;a href=&apos;%1&apos;&gt;Website&lt;/a&gt;&lt;/p&gt;&lt;p&gt;The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.&lt;/p&gt;&lt;p&gt;License: &lt;a href=&apos;https://www.gnu.org/licenses/lgpl.html&apos;&gt;GNU LGPL Version 3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;On Linux uses &lt;a href=&apos;https://github.com/rhboot/efivar&apos;&gt;efivar&lt;/a&gt; for EFI variables access.&lt;/p&gt;&lt;p&gt;Uses Tango Icons as fallback icons.&lt;/p&gt;&lt;p&gt;Free code signing provided by &lt;a href=&apos;https://about.signpath.io/&apos;&gt;SignPath.io&lt;/a&gt;, certificate by &lt;a href=&apos;https://signpath.org/&apos;&gt;SignPath Foundation&lt;/a&gt;.&lt;/p&gt;</source>
+        <extracomment>About dialog details</extracomment>
+        <translation type="unfinished">&lt;p&gt;&lt;a href=&apos;%1&apos;&gt;Website&lt;/a&gt;&lt;/p&gt;&lt;p&gt;The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.&lt;/p&gt;&lt;p&gt;License: &lt;a href=&apos;https://www.gnu.org/licenses/lgpl.html&apos;&gt;GNU LGPL Version 3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;On Linux uses &lt;a href=&apos;https://github.com/rhboot/efivar&apos;&gt;efivar&lt;/a&gt; for EFI variables access.&lt;/p&gt;&lt;p&gt;Uses Tango Icons as fallback icons.&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/efibooteditor.cpp" line="96"/>
         <source>Undo %1</source>
         <translation type="unfinished">Undo %1</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="98"/>
+        <location filename="../src/efibooteditor.cpp" line="99"/>
         <source>Redo %1</source>
         <translation type="unfinished">Redo %1</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="148"/>
+        <location filename="../src/efibooteditor.cpp" line="149"/>
         <source>Are you sure you want to reload the entries?&lt;br/&gt;ALL of your changes will be lost!</source>
         <translation type="unfinished">Are you sure you want to reload the entries?&lt;br/&gt;ALL of your changes will be lost!</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="173"/>
+        <location filename="../src/efibooteditor.cpp" line="174"/>
         <source>Are you sure you want to reorder the boot entries?&lt;br/&gt;All indexes will be overwritten!</source>
         <translation type="unfinished">Are you sure you want to reorder the boot entries?&lt;br/&gt;All indexes will be overwritten!</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="232"/>
+        <location filename="../src/efibooteditor.cpp" line="233"/>
         <source>Are you sure you want to save?&lt;br/&gt;Your EFI configuration will be overwritten!</source>
         <translation type="unfinished">Are you sure you want to save?&lt;br/&gt;Your EFI configuration will be overwritten!</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="241"/>
+        <location filename="../src/efibooteditor.cpp" line="242"/>
         <source>Open boot configuration dump</source>
         <translation type="unfinished">Open boot configuration dump</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="241"/>
-        <location filename="../src/efibooteditor.cpp" line="260"/>
-        <location filename="../src/efibooteditor.cpp" line="298"/>
+        <location filename="../src/efibooteditor.cpp" line="242"/>
+        <location filename="../src/efibooteditor.cpp" line="261"/>
+        <location filename="../src/efibooteditor.cpp" line="299"/>
         <source>JSON documents (*.json)</source>
         <translation>JSON 文件（*.json）</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="260"/>
-        <location filename="../src/efibooteditor.cpp" line="265"/>
+        <location filename="../src/efibooteditor.cpp" line="261"/>
+        <location filename="../src/efibooteditor.cpp" line="266"/>
         <source>Save boot configuration dump</source>
         <translation type="unfinished">Save boot configuration dump</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="266"/>
+        <location filename="../src/efibooteditor.cpp" line="267"/>
         <source>Enter filename:</source>
         <translation type="unfinished">Enter filename:</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="298"/>
+        <location filename="../src/efibooteditor.cpp" line="299"/>
         <source>Save raw EFI dump</source>
         <translation>儲存原始 EFI 傾印</translation>
     </message>
@@ -1540,23 +1559,17 @@
         <translation type="unfinished">&lt;h1&gt;EFI Boot Editor&lt;/h1&gt;&lt;p&gt;Version &lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Boot Editor for (U)EFI based systems.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="48"/>
-        <source>&lt;p&gt;&lt;a href=&apos;%1&apos;&gt;Website&lt;/a&gt;&lt;/p&gt;&lt;p&gt;The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.&lt;/p&gt;&lt;p&gt;License: &lt;a href=&apos;https://www.gnu.org/licenses/lgpl.html&apos;&gt;GNU LGPL Version 3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;On Linux uses &lt;a href=&apos;https://github.com/rhboot/efivar&apos;&gt;efivar&lt;/a&gt; for EFI variables access.&lt;/p&gt;&lt;p&gt;Uses Tango Icons as fallback icons.&lt;/p&gt;</source>
-        <extracomment>About dialog details</extracomment>
-        <translation type="unfinished">&lt;p&gt;&lt;a href=&apos;%1&apos;&gt;Website&lt;/a&gt;&lt;/p&gt;&lt;p&gt;The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.&lt;/p&gt;&lt;p&gt;License: &lt;a href=&apos;https://www.gnu.org/licenses/lgpl.html&apos;&gt;GNU LGPL Version 3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;On Linux uses &lt;a href=&apos;https://github.com/rhboot/efivar&apos;&gt;efivar&lt;/a&gt; for EFI variables access.&lt;/p&gt;&lt;p&gt;Uses Tango Icons as fallback icons.&lt;/p&gt;</translation>
-    </message>
-    <message>
-        <location filename="../src/efibooteditor.cpp" line="364"/>
+        <location filename="../src/efibooteditor.cpp" line="365"/>
         <source>Reorder %1 entries</source>
         <translation>重新排序 %1 條目</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="487"/>
+        <location filename="../src/efibooteditor.cpp" line="488"/>
         <source>Are you sure you want to quit?</source>
         <translation>你確定你要退出嗎？</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="127"/>
+        <location filename="../src/efibooteditor.cpp" line="128"/>
         <source>EFI support required</source>
         <translation>需要 EFI 支援</translation>
     </message>
@@ -5437,56 +5450,23 @@ If SignatureType is 2, this field contains a 16 byte signature.&lt;/p&gt;&lt;/bo
     </message>
 </context>
 <context>
-    <name>QObject</name>
-    <message>
-        <location filename="../include/commands.h" line="21"/>
-        <location filename="../include/commands.h" line="66"/>
-        <source>Change %1 to &quot;%2&quot;</source>
-        <translation>變更 %1 為「%2」</translation>
-    </message>
+    <name>InsertBootEntryCommand</name>
     <message>
         <location filename="../src/commands.cpp" line="35"/>
         <source>Insert %1 entry &quot;%2&quot; at position %3</source>
-        <translation>插入 %1 條目「%2」於位置 %3</translation>
+        <translation type="unfinished">插入 %1 條目「%2」於位置 %3</translation>
     </message>
-    <message>
-        <location filename="../src/commands.cpp" line="50"/>
-        <source>Remove %1 entry &quot;%2&quot; from position %3</source>
-        <translation type="unfinished">Remove %1 entry &quot;%2&quot; from position %3</translation>
-    </message>
-    <message>
-        <location filename="../src/commands.cpp" line="73"/>
-        <location filename="../src/commands.cpp" line="116"/>
-        <source>Move %1 entry &quot;%2&quot; from position %3 to %4</source>
-        <translation>移動 %1 條目「%2」位置從 %3 至 %4</translation>
-    </message>
-    <message>
-        <location filename="../src/commands.cpp" line="193"/>
-        <location filename="../include/commands.h" line="157"/>
-        <location filename="../include/commands.h" line="198"/>
-        <source>Change %1 entry &quot;%2&quot; %3 to &quot;%4&quot;</source>
-        <translation>變更 %1 條目「%2」的 %3 為「%4」</translation>
-    </message>
-    <message>
-        <location filename="../src/commands.cpp" line="193"/>
-        <source>Optional data</source>
-        <translation>選擇性資料</translation>
-    </message>
+</context>
+<context>
+    <name>InsertBootEntryFilePathCommand</name>
     <message>
         <location filename="../src/commands.cpp" line="227"/>
         <source>Insert %1 entry &quot;%2&quot; file path at position %3</source>
-        <translation>插入 %1 條目「%2」檔案路徑於位置 %3</translation>
+        <translation type="unfinished">插入 %1 條目「%2」檔案路徑於位置 %3</translation>
     </message>
-    <message>
-        <location filename="../src/commands.cpp" line="242"/>
-        <source>Remove %1 entry &quot;%2&quot; file path from position %3</source>
-        <translation type="unfinished">Remove %1 entry &quot;%2&quot; file path from position %3</translation>
-    </message>
-    <message>
-        <location filename="../src/commands.cpp" line="257"/>
-        <source>Set %1 entry &quot;%2&quot; file path at position %3</source>
-        <translation type="unfinished">Set %1 entry &quot;%2&quot; file path at position %3</translation>
-    </message>
+</context>
+<context>
+    <name>InsertHotKeyCommand</name>
     <message>
         <location filename="../src/commands.cpp" line="369"/>
         <source>Insert %1 entry at position %2</source>
@@ -5494,24 +5474,96 @@ If SignatureType is 2, this field contains a 16 byte signature.&lt;/p&gt;&lt;/bo
     </message>
     <message>
         <location filename="../src/commands.cpp" line="369"/>
-        <location filename="../src/commands.cpp" line="384"/>
-        <location filename="../src/commands.cpp" line="399"/>
-        <location filename="../src/commands.cpp" line="438"/>
         <source>Key</source>
         <translation type="unfinished">Key</translation>
     </message>
+</context>
+<context>
+    <name>MoveBootEntryCommand</name>
+    <message>
+        <location filename="../src/commands.cpp" line="73"/>
+        <location filename="../src/commands.cpp" line="116"/>
+        <source>Move %1 entry &quot;%2&quot; from position %3 to %4</source>
+        <translation type="unfinished">移動 %1 條目「%2」位置從 %3 至 %4</translation>
+    </message>
+</context>
+<context>
+    <name>MoveBootEntryFilePathCommand</name>
+    <message>
+        <location filename="../src/commands.cpp" line="293"/>
+        <location filename="../src/commands.cpp" line="333"/>
+        <source>Move %1 entry &quot;%2&quot; file path from position %3 to %4</source>
+        <translation type="unfinished">移動 %1 條目「%2」檔案路徑位置從 %3 至 %4</translation>
+    </message>
+</context>
+<context>
+    <name>RemoveBootEntryCommand</name>
+    <message>
+        <location filename="../src/commands.cpp" line="50"/>
+        <source>Remove %1 entry &quot;%2&quot; from position %3</source>
+        <translation type="unfinished">Remove %1 entry &quot;%2&quot; from position %3</translation>
+    </message>
+</context>
+<context>
+    <name>RemoveBootEntryFilePathCommand</name>
+    <message>
+        <location filename="../src/commands.cpp" line="242"/>
+        <source>Remove %1 entry &quot;%2&quot; file path from position %3</source>
+        <translation type="unfinished">Remove %1 entry &quot;%2&quot; file path from position %3</translation>
+    </message>
+</context>
+<context>
+    <name>RemoveHotKeyCommand</name>
     <message>
         <location filename="../src/commands.cpp" line="384"/>
         <source>Remove %1 entry from position %2</source>
         <translation type="unfinished">Remove %1 entry from position %2</translation>
     </message>
     <message>
+        <location filename="../src/commands.cpp" line="384"/>
+        <source>Key</source>
+        <translation type="unfinished">Key</translation>
+    </message>
+</context>
+<context>
+    <name>SetBootEntryFilePathCommand</name>
+    <message>
+        <location filename="../src/commands.cpp" line="257"/>
+        <source>Set %1 entry &quot;%2&quot; file path at position %3</source>
+        <translation type="unfinished">Set %1 entry &quot;%2&quot; file path at position %3</translation>
+    </message>
+</context>
+<context>
+    <name>SetEFIBootDataValueCommand</name>
+    <message>
+        <location filename="../include/commands.h" line="25"/>
+        <location filename="../include/commands.h" line="70"/>
+        <source>Change %1 to &quot;%2&quot;</source>
+        <translation type="unfinished">變更 %1 為「%2」</translation>
+    </message>
+</context>
+<context>
+    <name>SetEFIBootEntryValueCommand</name>
+    <message>
+        <location filename="../include/commands.h" line="169"/>
+        <location filename="../include/commands.h" line="210"/>
+        <source>Change %1 entry &quot;%2&quot; %3 to &quot;%4&quot;</source>
+        <translation type="unfinished">變更 %1 條目「%2」的 %3 為「%4」</translation>
+    </message>
+</context>
+<context>
+    <name>SetHotKeyKeysCommand</name>
+    <message>
         <location filename="../src/commands.cpp" line="399"/>
         <location filename="../src/commands.cpp" line="438"/>
-        <location filename="../include/commands.h" line="362"/>
-        <location filename="../include/commands.h" line="403"/>
         <source>Change %1 entry at position %2 %3 to &quot;%4&quot;</source>
         <translation type="unfinished">Change %1 entry at position %2 %3 to &quot;%4&quot;</translation>
+    </message>
+    <message>
+        <location filename="../src/commands.cpp" line="399"/>
+        <location filename="../src/commands.cpp" line="438"/>
+        <source>Key</source>
+        <translation type="unfinished">Key</translation>
     </message>
     <message>
         <location filename="../src/commands.cpp" line="399"/>
@@ -5519,11 +5571,14 @@ If SignatureType is 2, this field contains a 16 byte signature.&lt;/p&gt;&lt;/bo
         <source>keys</source>
         <translation type="unfinished">keys</translation>
     </message>
+</context>
+<context>
+    <name>SetHotKeyValueCommand</name>
     <message>
-        <location filename="../src/commands.cpp" line="293"/>
-        <location filename="../src/commands.cpp" line="333"/>
-        <source>Move %1 entry &quot;%2&quot; file path from position %3 to %4</source>
-        <translation>移動 %1 條目「%2」檔案路徑位置從 %3 至 %4</translation>
+        <location filename="../include/commands.h" line="390"/>
+        <location filename="../include/commands.h" line="431"/>
+        <source>Change %1 entry at position %2 %3 to &quot;%4&quot;</source>
+        <translation type="unfinished">Change %1 entry at position %2 %3 to &quot;%4&quot;</translation>
     </message>
 </context>
 </TS>

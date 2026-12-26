@@ -379,6 +379,19 @@
     </message>
 </context>
 <context>
+    <name>ChangeOptionalDataFormatCommand</name>
+    <message>
+        <location filename="../src/commands.cpp" line="193"/>
+        <source>Change %1 entry &quot;%2&quot; %3 to &quot;%4&quot;</source>
+        <translation type="unfinished">%1 நுழைவு &quot; %2&quot; %3 முதல் &quot; %4&quot; வரை மாற்றவும்</translation>
+    </message>
+    <message>
+        <location filename="../src/commands.cpp" line="193"/>
+        <source>Optional data</source>
+        <translation type="unfinished">விருப்ப தரவு</translation>
+    </message>
+</context>
+<context>
     <name>EFIBootData</name>
     <message>
         <location filename="../src/efibootdata.cpp" line="111"/>
@@ -746,7 +759,7 @@
     </message>
     <message>
         <location filename="../src/form/efibooteditor.ui" line="71"/>
-        <location filename="../src/efibooteditor.cpp" line="446"/>
+        <location filename="../src/efibooteditor.cpp" line="447"/>
         <source>Boot</source>
         <translation>துவக்க</translation>
     </message>
@@ -765,7 +778,7 @@
     </message>
     <message>
         <location filename="../src/form/efibooteditor.ui" line="133"/>
-        <location filename="../src/efibooteditor.cpp" line="449"/>
+        <location filename="../src/efibooteditor.cpp" line="450"/>
         <source>Driver</source>
         <translation>இயக்கி</translation>
     </message>
@@ -784,7 +797,7 @@
     </message>
     <message>
         <location filename="../src/form/efibooteditor.ui" line="195"/>
-        <location filename="../src/efibooteditor.cpp" line="452"/>
+        <location filename="../src/efibooteditor.cpp" line="453"/>
         <source>System Preparation</source>
         <translation>கணினி தயாரிப்பு</translation>
     </message>
@@ -803,7 +816,7 @@
     </message>
     <message>
         <location filename="../src/form/efibooteditor.ui" line="257"/>
-        <location filename="../src/efibooteditor.cpp" line="455"/>
+        <location filename="../src/efibooteditor.cpp" line="456"/>
         <source>Platform Recovery</source>
         <translation>இயங்குதள மீட்பு</translation>
     </message>
@@ -1481,55 +1494,61 @@
         <translation>பணிபுரிகிறது…</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="95"/>
+        <location filename="../src/efibooteditor.cpp" line="48"/>
+        <source>&lt;p&gt;&lt;a href=&apos;%1&apos;&gt;Website&lt;/a&gt;&lt;/p&gt;&lt;p&gt;The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.&lt;/p&gt;&lt;p&gt;License: &lt;a href=&apos;https://www.gnu.org/licenses/lgpl.html&apos;&gt;GNU LGPL Version 3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;On Linux uses &lt;a href=&apos;https://github.com/rhboot/efivar&apos;&gt;efivar&lt;/a&gt; for EFI variables access.&lt;/p&gt;&lt;p&gt;Uses Tango Icons as fallback icons.&lt;/p&gt;&lt;p&gt;Free code signing provided by &lt;a href=&apos;https://about.signpath.io/&apos;&gt;SignPath.io&lt;/a&gt;, certificate by &lt;a href=&apos;https://signpath.org/&apos;&gt;SignPath Foundation&lt;/a&gt;.&lt;/p&gt;</source>
+        <extracomment>About dialog details</extracomment>
+        <translation type="unfinished">&lt;p&gt;&lt;a href=&apos;%1&apos;&gt;வலைத்தளம்&lt;/a&gt;&lt;/p&gt;&lt;p&gt;குறிப்பிட்ட நோக்கத்திற்காக வடிவமைப்பு, வணிகத்தன்மை மற்றும் பொருத்தம் ஆகியவற்றின் உத்தரவாதம் உட்பட, எந்தவொரு உத்தரவாதமும் இல்லாமல் நிரல் வழங்கப்படுகிறது.&lt;/p&gt;&lt;p&gt;உரிமம்: &lt;a href=&apos;https://www.gnu.org/licenses/lgpl.html&apos;&gt;GNU LGPL பதிப்பு 3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;லினக்ஸில் EFI மாறிகள் அணுகலுக்காக &lt;a href=&apos;https://github.com/rhboot/efivar&apos;&gt;efivar&lt;/a&gt; ஐப் பயன்படுத்துகிறது.&lt;/p&gt;&lt;p&gt;டேங்கோ ஐகான்களை ஃபால்பேக் ஐகான்களாகப் பயன்படுத்துகிறது.&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/efibooteditor.cpp" line="96"/>
         <source>Undo %1</source>
         <translation>%1 ஐ செயல்தவிர்</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="98"/>
+        <location filename="../src/efibooteditor.cpp" line="99"/>
         <source>Redo %1</source>
         <translation>மீண்டும் %1</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="148"/>
+        <location filename="../src/efibooteditor.cpp" line="149"/>
         <source>Are you sure you want to reload the entries?&lt;br/&gt;ALL of your changes will be lost!</source>
         <translation>உள்ளீடுகளை மீண்டும் ஏற்ற விரும்புகிறீர்களா? &lt;br/&gt; உங்கள் மாற்றங்கள் அனைத்தும் இழக்கப்படும்!</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="173"/>
+        <location filename="../src/efibooteditor.cpp" line="174"/>
         <source>Are you sure you want to reorder the boot entries?&lt;br/&gt;All indexes will be overwritten!</source>
         <translation>துவக்க உள்ளீடுகளை மறுவரிசைப்படுத்த விரும்புகிறீர்களா? &lt;br/&gt; அனைத்து குறியீடுகளும் மேலெழுதப்படும்!</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="232"/>
+        <location filename="../src/efibooteditor.cpp" line="233"/>
         <source>Are you sure you want to save?&lt;br/&gt;Your EFI configuration will be overwritten!</source>
         <translation>நீங்கள் நிச்சயமாக சேமிக்க விரும்புகிறீர்களா? &lt;br/&gt; உங்கள் EFI உள்ளமைவு மேலெழுதப்படும்!</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="241"/>
+        <location filename="../src/efibooteditor.cpp" line="242"/>
         <source>Open boot configuration dump</source>
         <translation>துவக்க கட்டமைப்பு டம்ப்</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="241"/>
-        <location filename="../src/efibooteditor.cpp" line="260"/>
-        <location filename="../src/efibooteditor.cpp" line="298"/>
+        <location filename="../src/efibooteditor.cpp" line="242"/>
+        <location filename="../src/efibooteditor.cpp" line="261"/>
+        <location filename="../src/efibooteditor.cpp" line="299"/>
         <source>JSON documents (*.json)</source>
         <translation>சாதொபொகு ஆவணங்கள் (*.JSON)</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="260"/>
-        <location filename="../src/efibooteditor.cpp" line="265"/>
+        <location filename="../src/efibooteditor.cpp" line="261"/>
+        <location filename="../src/efibooteditor.cpp" line="266"/>
         <source>Save boot configuration dump</source>
         <translation>துவக்க உள்ளமைவு டம்பை சேமிக்கவும்</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="266"/>
+        <location filename="../src/efibooteditor.cpp" line="267"/>
         <source>Enter filename:</source>
         <translation type="unfinished">Enter filename:</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="298"/>
+        <location filename="../src/efibooteditor.cpp" line="299"/>
         <source>Save raw EFI dump</source>
         <translation>மூல EFI டம்பை சேமிக்கவும்</translation>
     </message>
@@ -1540,23 +1559,17 @@
         <translation>&lt;h1&gt;இஎப்ஐ துவக்க திருத்தி&lt;/h1&gt;&lt;p&gt; பதிப்பு &lt;b&gt;%1 &lt;/b&gt; &lt;/p&gt; &lt;p&gt; (U) EFI அடிப்படையிலான அமைப்புகளுக்கான துவக்க திருத்தி. &lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="48"/>
-        <source>&lt;p&gt;&lt;a href=&apos;%1&apos;&gt;Website&lt;/a&gt;&lt;/p&gt;&lt;p&gt;The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.&lt;/p&gt;&lt;p&gt;License: &lt;a href=&apos;https://www.gnu.org/licenses/lgpl.html&apos;&gt;GNU LGPL Version 3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;On Linux uses &lt;a href=&apos;https://github.com/rhboot/efivar&apos;&gt;efivar&lt;/a&gt; for EFI variables access.&lt;/p&gt;&lt;p&gt;Uses Tango Icons as fallback icons.&lt;/p&gt;</source>
-        <extracomment>About dialog details</extracomment>
-        <translation>&lt;p&gt;&lt;a href=&apos;%1&apos;&gt;வலைத்தளம்&lt;/a&gt;&lt;/p&gt;&lt;p&gt;குறிப்பிட்ட நோக்கத்திற்காக வடிவமைப்பு, வணிகத்தன்மை மற்றும் பொருத்தம் ஆகியவற்றின் உத்தரவாதம் உட்பட, எந்தவொரு உத்தரவாதமும் இல்லாமல் நிரல் வழங்கப்படுகிறது.&lt;/p&gt;&lt;p&gt;உரிமம்: &lt;a href=&apos;https://www.gnu.org/licenses/lgpl.html&apos;&gt;GNU LGPL பதிப்பு 3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;லினக்ஸில் EFI மாறிகள் அணுகலுக்காக &lt;a href=&apos;https://github.com/rhboot/efivar&apos;&gt;efivar&lt;/a&gt; ஐப் பயன்படுத்துகிறது.&lt;/p&gt;&lt;p&gt;டேங்கோ ஐகான்களை ஃபால்பேக் ஐகான்களாகப் பயன்படுத்துகிறது.&lt;/p&gt;</translation>
-    </message>
-    <message>
-        <location filename="../src/efibooteditor.cpp" line="364"/>
+        <location filename="../src/efibooteditor.cpp" line="365"/>
         <source>Reorder %1 entries</source>
         <translation>%1 உள்ளீடுகளை மறுவரிசைப்படுத்தவும்</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="487"/>
+        <location filename="../src/efibooteditor.cpp" line="488"/>
         <source>Are you sure you want to quit?</source>
         <translation>நிச்சயமாக நீங்கள் வெளியேற வேண்டுமா?</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="127"/>
+        <location filename="../src/efibooteditor.cpp" line="128"/>
         <source>EFI support required</source>
         <translation>EFI உதவி தேவை</translation>
     </message>
@@ -5437,93 +5450,135 @@ If SignatureType is 2, this field contains a 16 byte signature.&lt;/p&gt;&lt;/bo
     </message>
 </context>
 <context>
-    <name>QObject</name>
-    <message>
-        <location filename="../include/commands.h" line="21"/>
-        <location filename="../include/commands.h" line="66"/>
-        <source>Change %1 to &quot;%2&quot;</source>
-        <translation>%1 ஐ &quot; %2&quot; ஆக மாற்றவும்</translation>
-    </message>
+    <name>InsertBootEntryCommand</name>
     <message>
         <location filename="../src/commands.cpp" line="35"/>
         <source>Insert %1 entry &quot;%2&quot; at position %3</source>
-        <translation>%3 நிலையில் %1 நுழைவு &quot; %2&quot; ஐ செருகவும்</translation>
+        <translation type="unfinished">%3 நிலையில் %1 நுழைவு &quot; %2&quot; ஐ செருகவும்</translation>
+    </message>
+</context>
+<context>
+    <name>InsertBootEntryFilePathCommand</name>
+    <message>
+        <location filename="../src/commands.cpp" line="227"/>
+        <source>Insert %1 entry &quot;%2&quot; file path at position %3</source>
+        <translation type="unfinished">%1 நுழைவு &quot; %2&quot; கோப்பு பாதையை %3 இல் செருகவும்</translation>
+    </message>
+</context>
+<context>
+    <name>InsertHotKeyCommand</name>
+    <message>
+        <location filename="../src/commands.cpp" line="369"/>
+        <source>Insert %1 entry at position %2</source>
+        <translation type="unfinished">%1 நுழைவை %2 இல் செருகவும்</translation>
     </message>
     <message>
-        <location filename="../src/commands.cpp" line="50"/>
-        <source>Remove %1 entry &quot;%2&quot; from position %3</source>
-        <translation>%3 நிலையில் இருந்து %1 நுழைவு &quot; %2&quot; ஐ அகற்று</translation>
+        <location filename="../src/commands.cpp" line="369"/>
+        <source>Key</source>
+        <translation type="unfinished">விசை</translation>
     </message>
+</context>
+<context>
+    <name>MoveBootEntryCommand</name>
     <message>
         <location filename="../src/commands.cpp" line="73"/>
         <location filename="../src/commands.cpp" line="116"/>
         <source>Move %1 entry &quot;%2&quot; from position %3 to %4</source>
-        <translation>%3 முதல் %4 வரை %1 நுழைவு &quot; %2&quot; ஐ நகர்த்தவும்</translation>
+        <translation type="unfinished">%3 முதல் %4 வரை %1 நுழைவு &quot; %2&quot; ஐ நகர்த்தவும்</translation>
     </message>
+</context>
+<context>
+    <name>MoveBootEntryFilePathCommand</name>
     <message>
-        <location filename="../src/commands.cpp" line="193"/>
-        <location filename="../include/commands.h" line="157"/>
-        <location filename="../include/commands.h" line="198"/>
-        <source>Change %1 entry &quot;%2&quot; %3 to &quot;%4&quot;</source>
-        <translation>%1 நுழைவு &quot; %2&quot; %3 முதல் &quot; %4&quot; வரை மாற்றவும்</translation>
+        <location filename="../src/commands.cpp" line="293"/>
+        <location filename="../src/commands.cpp" line="333"/>
+        <source>Move %1 entry &quot;%2&quot; file path from position %3 to %4</source>
+        <translation type="unfinished">%1 நுழைவு &quot; %2&quot; கோப்பு பாதையை நிலை %3 முதல் %4 வரை நகர்த்தவும்</translation>
     </message>
+</context>
+<context>
+    <name>RemoveBootEntryCommand</name>
     <message>
-        <location filename="../src/commands.cpp" line="193"/>
-        <source>Optional data</source>
-        <translation>விருப்ப தரவு</translation>
+        <location filename="../src/commands.cpp" line="50"/>
+        <source>Remove %1 entry &quot;%2&quot; from position %3</source>
+        <translation type="unfinished">%3 நிலையில் இருந்து %1 நுழைவு &quot; %2&quot; ஐ அகற்று</translation>
     </message>
-    <message>
-        <location filename="../src/commands.cpp" line="227"/>
-        <source>Insert %1 entry &quot;%2&quot; file path at position %3</source>
-        <translation>%1 நுழைவு &quot; %2&quot; கோப்பு பாதையை %3 இல் செருகவும்</translation>
-    </message>
+</context>
+<context>
+    <name>RemoveBootEntryFilePathCommand</name>
     <message>
         <location filename="../src/commands.cpp" line="242"/>
         <source>Remove %1 entry &quot;%2&quot; file path from position %3</source>
-        <translation>நிலை %3 இலிருந்து %1 நுழைவு &quot; %2&quot; கோப்பு பாதையை அகற்று</translation>
+        <translation type="unfinished">நிலை %3 இலிருந்து %1 நுழைவு &quot; %2&quot; கோப்பு பாதையை அகற்று</translation>
     </message>
-    <message>
-        <location filename="../src/commands.cpp" line="257"/>
-        <source>Set %1 entry &quot;%2&quot; file path at position %3</source>
-        <translation>%1 நுழைவு &quot; %2&quot; கோப்பு பாதையை %3 நிலையில் அமைக்கவும்</translation>
-    </message>
-    <message>
-        <location filename="../src/commands.cpp" line="369"/>
-        <source>Insert %1 entry at position %2</source>
-        <translation>%1 நுழைவை %2 இல் செருகவும்</translation>
-    </message>
-    <message>
-        <location filename="../src/commands.cpp" line="369"/>
-        <location filename="../src/commands.cpp" line="384"/>
-        <location filename="../src/commands.cpp" line="399"/>
-        <location filename="../src/commands.cpp" line="438"/>
-        <source>Key</source>
-        <translation>விசை</translation>
-    </message>
+</context>
+<context>
+    <name>RemoveHotKeyCommand</name>
     <message>
         <location filename="../src/commands.cpp" line="384"/>
         <source>Remove %1 entry from position %2</source>
-        <translation>நிலை %2 இலிருந்து %1 நுழைவை அகற்று</translation>
+        <translation type="unfinished">நிலை %2 இலிருந்து %1 நுழைவை அகற்று</translation>
+    </message>
+    <message>
+        <location filename="../src/commands.cpp" line="384"/>
+        <source>Key</source>
+        <translation type="unfinished">விசை</translation>
+    </message>
+</context>
+<context>
+    <name>SetBootEntryFilePathCommand</name>
+    <message>
+        <location filename="../src/commands.cpp" line="257"/>
+        <source>Set %1 entry &quot;%2&quot; file path at position %3</source>
+        <translation type="unfinished">%1 நுழைவு &quot; %2&quot; கோப்பு பாதையை %3 நிலையில் அமைக்கவும்</translation>
+    </message>
+</context>
+<context>
+    <name>SetEFIBootDataValueCommand</name>
+    <message>
+        <location filename="../include/commands.h" line="25"/>
+        <location filename="../include/commands.h" line="70"/>
+        <source>Change %1 to &quot;%2&quot;</source>
+        <translation type="unfinished">%1 ஐ &quot; %2&quot; ஆக மாற்றவும்</translation>
+    </message>
+</context>
+<context>
+    <name>SetEFIBootEntryValueCommand</name>
+    <message>
+        <location filename="../include/commands.h" line="169"/>
+        <location filename="../include/commands.h" line="210"/>
+        <source>Change %1 entry &quot;%2&quot; %3 to &quot;%4&quot;</source>
+        <translation type="unfinished">%1 நுழைவு &quot; %2&quot; %3 முதல் &quot; %4&quot; வரை மாற்றவும்</translation>
+    </message>
+</context>
+<context>
+    <name>SetHotKeyKeysCommand</name>
+    <message>
+        <location filename="../src/commands.cpp" line="399"/>
+        <location filename="../src/commands.cpp" line="438"/>
+        <source>Change %1 entry at position %2 %3 to &quot;%4&quot;</source>
+        <translation type="unfinished">%1 நுழைவை %2 %3 முதல் &quot; %4&quot; வரை மாற்றவும்</translation>
     </message>
     <message>
         <location filename="../src/commands.cpp" line="399"/>
         <location filename="../src/commands.cpp" line="438"/>
-        <location filename="../include/commands.h" line="362"/>
-        <location filename="../include/commands.h" line="403"/>
-        <source>Change %1 entry at position %2 %3 to &quot;%4&quot;</source>
-        <translation>%1 நுழைவை %2 %3 முதல் &quot; %4&quot; வரை மாற்றவும்</translation>
+        <source>Key</source>
+        <translation type="unfinished">விசை</translation>
     </message>
     <message>
         <location filename="../src/commands.cpp" line="399"/>
         <location filename="../src/commands.cpp" line="438"/>
         <source>keys</source>
-        <translation>விசைகள்</translation>
+        <translation type="unfinished">விசைகள்</translation>
     </message>
+</context>
+<context>
+    <name>SetHotKeyValueCommand</name>
     <message>
-        <location filename="../src/commands.cpp" line="293"/>
-        <location filename="../src/commands.cpp" line="333"/>
-        <source>Move %1 entry &quot;%2&quot; file path from position %3 to %4</source>
-        <translation>%1 நுழைவு &quot; %2&quot; கோப்பு பாதையை நிலை %3 முதல் %4 வரை நகர்த்தவும்</translation>
+        <location filename="../include/commands.h" line="390"/>
+        <location filename="../include/commands.h" line="431"/>
+        <source>Change %1 entry at position %2 %3 to &quot;%4&quot;</source>
+        <translation type="unfinished">%1 நுழைவை %2 %3 முதல் &quot; %4&quot; வரை மாற்றவும்</translation>
     </message>
 </context>
 </TS>
