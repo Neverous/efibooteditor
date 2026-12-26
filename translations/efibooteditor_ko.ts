@@ -379,6 +379,19 @@
     </message>
 </context>
 <context>
+    <name>ChangeOptionalDataFormatCommand</name>
+    <message>
+        <location filename="../src/commands.cpp" line="193"/>
+        <source>Change %1 entry &quot;%2&quot; %3 to &quot;%4&quot;</source>
+        <translation type="unfinished">%1 항목 &quot;%2&quot; %3을(를) &quot;%4&quot;(으)로 변경</translation>
+    </message>
+    <message>
+        <location filename="../src/commands.cpp" line="193"/>
+        <source>Optional data</source>
+        <translation type="unfinished">선택적 데이터</translation>
+    </message>
+</context>
+<context>
     <name>EFIBootData</name>
     <message>
         <location filename="../src/efibootdata.cpp" line="111"/>
@@ -746,7 +759,7 @@
     </message>
     <message>
         <location filename="../src/form/efibooteditor.ui" line="71"/>
-        <location filename="../src/efibooteditor.cpp" line="446"/>
+        <location filename="../src/efibooteditor.cpp" line="447"/>
         <source>Boot</source>
         <translation>부팅</translation>
     </message>
@@ -765,7 +778,7 @@
     </message>
     <message>
         <location filename="../src/form/efibooteditor.ui" line="133"/>
-        <location filename="../src/efibooteditor.cpp" line="449"/>
+        <location filename="../src/efibooteditor.cpp" line="450"/>
         <source>Driver</source>
         <translation>드라이버</translation>
     </message>
@@ -784,7 +797,7 @@
     </message>
     <message>
         <location filename="../src/form/efibooteditor.ui" line="195"/>
-        <location filename="../src/efibooteditor.cpp" line="452"/>
+        <location filename="../src/efibooteditor.cpp" line="453"/>
         <source>System Preparation</source>
         <translation>시스템 준비</translation>
     </message>
@@ -803,7 +816,7 @@
     </message>
     <message>
         <location filename="../src/form/efibooteditor.ui" line="257"/>
-        <location filename="../src/efibooteditor.cpp" line="455"/>
+        <location filename="../src/efibooteditor.cpp" line="456"/>
         <source>Platform Recovery</source>
         <translation>플랫폼 복구</translation>
     </message>
@@ -1481,55 +1494,61 @@
         <translation>작업 중…</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="95"/>
+        <location filename="../src/efibooteditor.cpp" line="48"/>
+        <source>&lt;p&gt;&lt;a href=&apos;%1&apos;&gt;Website&lt;/a&gt;&lt;/p&gt;&lt;p&gt;The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.&lt;/p&gt;&lt;p&gt;License: &lt;a href=&apos;https://www.gnu.org/licenses/lgpl.html&apos;&gt;GNU LGPL Version 3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;On Linux uses &lt;a href=&apos;https://github.com/rhboot/efivar&apos;&gt;efivar&lt;/a&gt; for EFI variables access.&lt;/p&gt;&lt;p&gt;Uses Tango Icons as fallback icons.&lt;/p&gt;&lt;p&gt;Free code signing provided by &lt;a href=&apos;https://about.signpath.io/&apos;&gt;SignPath.io&lt;/a&gt;, certificate by &lt;a href=&apos;https://signpath.org/&apos;&gt;SignPath Foundation&lt;/a&gt;.&lt;/p&gt;</source>
+        <extracomment>About dialog details</extracomment>
+        <translation type="unfinished">&lt;p&gt;&lt;a href=&apos;%1&apos;&gt;웹사이트&lt;/a&gt;&lt;/p&gt;&lt;p&gt;이 프로그램은 디자인, 상품성 및 특정 목적에 대한 적합성에 대한 보증을 포함하여 어떤 종류의 보증도 없이 그대로 제공됩니다.&lt;/p&gt;&lt;p&gt;라이선스: &lt;a href=&apos;https://www.gnu.org/licenses/lgpl.html&apos;&gt;GNU LGPL 버전 3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Linux에서는 EFI 변수 액세스를 위해 &lt;a href=&apos;https://github.com/rhboot/efivar&apos;&gt;efivar&lt;/a&gt;를 사용합니다.&lt;/p&gt;&lt;p&gt;Tango 아이콘을 대체 아이콘으로 사용합니다.&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/efibooteditor.cpp" line="96"/>
         <source>Undo %1</source>
         <translation>%1 실행 취소</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="98"/>
+        <location filename="../src/efibooteditor.cpp" line="99"/>
         <source>Redo %1</source>
         <translation>%1 다시 실행</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="148"/>
+        <location filename="../src/efibooteditor.cpp" line="149"/>
         <source>Are you sure you want to reload the entries?&lt;br/&gt;ALL of your changes will be lost!</source>
         <translation>항목을 다시 로드하시겠습니까?&lt;br/&gt;모든 변경 내용이 손실됩니다!</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="173"/>
+        <location filename="../src/efibooteditor.cpp" line="174"/>
         <source>Are you sure you want to reorder the boot entries?&lt;br/&gt;All indexes will be overwritten!</source>
         <translation>부팅 항목을 다시 정렬하시겠습니까?&lt;br/&gt;모든 인덱스를 덮어씁니다!</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="232"/>
+        <location filename="../src/efibooteditor.cpp" line="233"/>
         <source>Are you sure you want to save?&lt;br/&gt;Your EFI configuration will be overwritten!</source>
         <translation>저장하시겠습니까?&lt;br/&gt;EFI 구성을 덮어씁니다!</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="241"/>
+        <location filename="../src/efibooteditor.cpp" line="242"/>
         <source>Open boot configuration dump</source>
         <translation>부팅 구성 덤프 열기</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="241"/>
-        <location filename="../src/efibooteditor.cpp" line="260"/>
-        <location filename="../src/efibooteditor.cpp" line="298"/>
+        <location filename="../src/efibooteditor.cpp" line="242"/>
+        <location filename="../src/efibooteditor.cpp" line="261"/>
+        <location filename="../src/efibooteditor.cpp" line="299"/>
         <source>JSON documents (*.json)</source>
         <translation>JSON 문서 (*.json)</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="260"/>
-        <location filename="../src/efibooteditor.cpp" line="265"/>
+        <location filename="../src/efibooteditor.cpp" line="261"/>
+        <location filename="../src/efibooteditor.cpp" line="266"/>
         <source>Save boot configuration dump</source>
         <translation>부팅 구성 덤프 저장</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="266"/>
+        <location filename="../src/efibooteditor.cpp" line="267"/>
         <source>Enter filename:</source>
         <translation type="unfinished">Enter filename:</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="298"/>
+        <location filename="../src/efibooteditor.cpp" line="299"/>
         <source>Save raw EFI dump</source>
         <translation>원시 EFI 덤프 저장</translation>
     </message>
@@ -1540,23 +1559,17 @@
         <translation>&lt;h1&gt;EFI Boot Editor&lt;/h1&gt;&lt;p&gt;버전 &lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;&lt;p&gt;(U)EFI 기반 시스템용 부팅 편집기입니다.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="48"/>
-        <source>&lt;p&gt;&lt;a href=&apos;%1&apos;&gt;Website&lt;/a&gt;&lt;/p&gt;&lt;p&gt;The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.&lt;/p&gt;&lt;p&gt;License: &lt;a href=&apos;https://www.gnu.org/licenses/lgpl.html&apos;&gt;GNU LGPL Version 3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;On Linux uses &lt;a href=&apos;https://github.com/rhboot/efivar&apos;&gt;efivar&lt;/a&gt; for EFI variables access.&lt;/p&gt;&lt;p&gt;Uses Tango Icons as fallback icons.&lt;/p&gt;</source>
-        <extracomment>About dialog details</extracomment>
-        <translation>&lt;p&gt;&lt;a href=&apos;%1&apos;&gt;웹사이트&lt;/a&gt;&lt;/p&gt;&lt;p&gt;이 프로그램은 디자인, 상품성 및 특정 목적에 대한 적합성에 대한 보증을 포함하여 어떤 종류의 보증도 없이 그대로 제공됩니다.&lt;/p&gt;&lt;p&gt;라이선스: &lt;a href=&apos;https://www.gnu.org/licenses/lgpl.html&apos;&gt;GNU LGPL 버전 3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Linux에서는 EFI 변수 액세스를 위해 &lt;a href=&apos;https://github.com/rhboot/efivar&apos;&gt;efivar&lt;/a&gt;를 사용합니다.&lt;/p&gt;&lt;p&gt;Tango 아이콘을 대체 아이콘으로 사용합니다.&lt;/p&gt;</translation>
-    </message>
-    <message>
-        <location filename="../src/efibooteditor.cpp" line="364"/>
+        <location filename="../src/efibooteditor.cpp" line="365"/>
         <source>Reorder %1 entries</source>
         <translation>%1개 항목의 순서 변경</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="487"/>
+        <location filename="../src/efibooteditor.cpp" line="488"/>
         <source>Are you sure you want to quit?</source>
         <translation>정말 그만두시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="127"/>
+        <location filename="../src/efibooteditor.cpp" line="128"/>
         <source>EFI support required</source>
         <translation>EFI 지원 필요</translation>
     </message>
@@ -5437,93 +5450,135 @@ If SignatureType is 2, this field contains a 16 byte signature.&lt;/p&gt;&lt;/bo
     </message>
 </context>
 <context>
-    <name>QObject</name>
-    <message>
-        <location filename="../include/commands.h" line="21"/>
-        <location filename="../include/commands.h" line="66"/>
-        <source>Change %1 to &quot;%2&quot;</source>
-        <translation>%1을(를) &quot;%2&quot;(으)로 변경</translation>
-    </message>
+    <name>InsertBootEntryCommand</name>
     <message>
         <location filename="../src/commands.cpp" line="35"/>
         <source>Insert %1 entry &quot;%2&quot; at position %3</source>
-        <translation>%3 위치에 %1 항목 &quot;%2&quot; 삽입</translation>
+        <translation type="unfinished">%3 위치에 %1 항목 &quot;%2&quot; 삽입</translation>
+    </message>
+</context>
+<context>
+    <name>InsertBootEntryFilePathCommand</name>
+    <message>
+        <location filename="../src/commands.cpp" line="227"/>
+        <source>Insert %1 entry &quot;%2&quot; file path at position %3</source>
+        <translation type="unfinished">%3 위치에 %1 항목 &quot;%2&quot; 파일 경로 삽입</translation>
+    </message>
+</context>
+<context>
+    <name>InsertHotKeyCommand</name>
+    <message>
+        <location filename="../src/commands.cpp" line="369"/>
+        <source>Insert %1 entry at position %2</source>
+        <translation type="unfinished">%2 위치에 %1 항목 삽입</translation>
     </message>
     <message>
-        <location filename="../src/commands.cpp" line="50"/>
-        <source>Remove %1 entry &quot;%2&quot; from position %3</source>
-        <translation>%3 위치에서 %1 항목 &quot;%2&quot; 제거</translation>
+        <location filename="../src/commands.cpp" line="369"/>
+        <source>Key</source>
+        <translation type="unfinished">키</translation>
     </message>
+</context>
+<context>
+    <name>MoveBootEntryCommand</name>
     <message>
         <location filename="../src/commands.cpp" line="73"/>
         <location filename="../src/commands.cpp" line="116"/>
         <source>Move %1 entry &quot;%2&quot; from position %3 to %4</source>
-        <translation>%1 항목 &quot;%2&quot;을(를) %3 위치에서 %4 위치로 이동</translation>
+        <translation type="unfinished">%1 항목 &quot;%2&quot;을(를) %3 위치에서 %4 위치로 이동</translation>
     </message>
+</context>
+<context>
+    <name>MoveBootEntryFilePathCommand</name>
     <message>
-        <location filename="../src/commands.cpp" line="193"/>
-        <location filename="../include/commands.h" line="157"/>
-        <location filename="../include/commands.h" line="198"/>
-        <source>Change %1 entry &quot;%2&quot; %3 to &quot;%4&quot;</source>
-        <translation>%1 항목 &quot;%2&quot; %3을(를) &quot;%4&quot;(으)로 변경</translation>
+        <location filename="../src/commands.cpp" line="293"/>
+        <location filename="../src/commands.cpp" line="333"/>
+        <source>Move %1 entry &quot;%2&quot; file path from position %3 to %4</source>
+        <translation type="unfinished">%1 항목 &quot;%2&quot; 파일 경로를 %3 위치에서 %4 위치로 이동</translation>
     </message>
+</context>
+<context>
+    <name>RemoveBootEntryCommand</name>
     <message>
-        <location filename="../src/commands.cpp" line="193"/>
-        <source>Optional data</source>
-        <translation>선택적 데이터</translation>
+        <location filename="../src/commands.cpp" line="50"/>
+        <source>Remove %1 entry &quot;%2&quot; from position %3</source>
+        <translation type="unfinished">%3 위치에서 %1 항목 &quot;%2&quot; 제거</translation>
     </message>
-    <message>
-        <location filename="../src/commands.cpp" line="227"/>
-        <source>Insert %1 entry &quot;%2&quot; file path at position %3</source>
-        <translation>%3 위치에 %1 항목 &quot;%2&quot; 파일 경로 삽입</translation>
-    </message>
+</context>
+<context>
+    <name>RemoveBootEntryFilePathCommand</name>
     <message>
         <location filename="../src/commands.cpp" line="242"/>
         <source>Remove %1 entry &quot;%2&quot; file path from position %3</source>
-        <translation>%3 위치에서 %1 항목 &quot;%2&quot; 파일 경로 제거</translation>
+        <translation type="unfinished">%3 위치에서 %1 항목 &quot;%2&quot; 파일 경로 제거</translation>
     </message>
-    <message>
-        <location filename="../src/commands.cpp" line="257"/>
-        <source>Set %1 entry &quot;%2&quot; file path at position %3</source>
-        <translation>%3 위치에 %1 항목 &quot;%2&quot; 파일 경로 설정</translation>
-    </message>
-    <message>
-        <location filename="../src/commands.cpp" line="369"/>
-        <source>Insert %1 entry at position %2</source>
-        <translation>%2 위치에 %1 항목 삽입</translation>
-    </message>
-    <message>
-        <location filename="../src/commands.cpp" line="369"/>
-        <location filename="../src/commands.cpp" line="384"/>
-        <location filename="../src/commands.cpp" line="399"/>
-        <location filename="../src/commands.cpp" line="438"/>
-        <source>Key</source>
-        <translation>키</translation>
-    </message>
+</context>
+<context>
+    <name>RemoveHotKeyCommand</name>
     <message>
         <location filename="../src/commands.cpp" line="384"/>
         <source>Remove %1 entry from position %2</source>
-        <translation>%2 위치에서 %1 항목 제거</translation>
+        <translation type="unfinished">%2 위치에서 %1 항목 제거</translation>
+    </message>
+    <message>
+        <location filename="../src/commands.cpp" line="384"/>
+        <source>Key</source>
+        <translation type="unfinished">키</translation>
+    </message>
+</context>
+<context>
+    <name>SetBootEntryFilePathCommand</name>
+    <message>
+        <location filename="../src/commands.cpp" line="257"/>
+        <source>Set %1 entry &quot;%2&quot; file path at position %3</source>
+        <translation type="unfinished">%3 위치에 %1 항목 &quot;%2&quot; 파일 경로 설정</translation>
+    </message>
+</context>
+<context>
+    <name>SetEFIBootDataValueCommand</name>
+    <message>
+        <location filename="../include/commands.h" line="25"/>
+        <location filename="../include/commands.h" line="70"/>
+        <source>Change %1 to &quot;%2&quot;</source>
+        <translation type="unfinished">%1을(를) &quot;%2&quot;(으)로 변경</translation>
+    </message>
+</context>
+<context>
+    <name>SetEFIBootEntryValueCommand</name>
+    <message>
+        <location filename="../include/commands.h" line="169"/>
+        <location filename="../include/commands.h" line="210"/>
+        <source>Change %1 entry &quot;%2&quot; %3 to &quot;%4&quot;</source>
+        <translation type="unfinished">%1 항목 &quot;%2&quot; %3을(를) &quot;%4&quot;(으)로 변경</translation>
+    </message>
+</context>
+<context>
+    <name>SetHotKeyKeysCommand</name>
+    <message>
+        <location filename="../src/commands.cpp" line="399"/>
+        <location filename="../src/commands.cpp" line="438"/>
+        <source>Change %1 entry at position %2 %3 to &quot;%4&quot;</source>
+        <translation type="unfinished">%2 %3 위치의 %1 항목을 &quot;%4&quot;로 변경</translation>
     </message>
     <message>
         <location filename="../src/commands.cpp" line="399"/>
         <location filename="../src/commands.cpp" line="438"/>
-        <location filename="../include/commands.h" line="362"/>
-        <location filename="../include/commands.h" line="403"/>
-        <source>Change %1 entry at position %2 %3 to &quot;%4&quot;</source>
-        <translation>%2 %3 위치의 %1 항목을 &quot;%4&quot;로 변경</translation>
+        <source>Key</source>
+        <translation type="unfinished">키</translation>
     </message>
     <message>
         <location filename="../src/commands.cpp" line="399"/>
         <location filename="../src/commands.cpp" line="438"/>
         <source>keys</source>
-        <translation>키</translation>
+        <translation type="unfinished">키</translation>
     </message>
+</context>
+<context>
+    <name>SetHotKeyValueCommand</name>
     <message>
-        <location filename="../src/commands.cpp" line="293"/>
-        <location filename="../src/commands.cpp" line="333"/>
-        <source>Move %1 entry &quot;%2&quot; file path from position %3 to %4</source>
-        <translation>%1 항목 &quot;%2&quot; 파일 경로를 %3 위치에서 %4 위치로 이동</translation>
+        <location filename="../include/commands.h" line="390"/>
+        <location filename="../include/commands.h" line="431"/>
+        <source>Change %1 entry at position %2 %3 to &quot;%4&quot;</source>
+        <translation type="unfinished">%2 %3 위치의 %1 항목을 &quot;%4&quot;로 변경</translation>
     </message>
 </context>
 </TS>

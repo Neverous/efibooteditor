@@ -379,6 +379,19 @@
     </message>
 </context>
 <context>
+    <name>ChangeOptionalDataFormatCommand</name>
+    <message>
+        <location filename="../src/commands.cpp" line="193"/>
+        <source>Change %1 entry &quot;%2&quot; %3 to &quot;%4&quot;</source>
+        <translation type="unfinished">Alterar a entrada %1 &quot;%2&quot; %3 para &quot;%4&quot;</translation>
+    </message>
+    <message>
+        <location filename="../src/commands.cpp" line="193"/>
+        <source>Optional data</source>
+        <translation type="unfinished">Dados opcionais</translation>
+    </message>
+</context>
+<context>
     <name>EFIBootData</name>
     <message>
         <location filename="../src/efibootdata.cpp" line="111"/>
@@ -746,7 +759,7 @@
     </message>
     <message>
         <location filename="../src/form/efibooteditor.ui" line="71"/>
-        <location filename="../src/efibooteditor.cpp" line="446"/>
+        <location filename="../src/efibooteditor.cpp" line="447"/>
         <source>Boot</source>
         <translation>Inicialização</translation>
     </message>
@@ -765,7 +778,7 @@
     </message>
     <message>
         <location filename="../src/form/efibooteditor.ui" line="133"/>
-        <location filename="../src/efibooteditor.cpp" line="449"/>
+        <location filename="../src/efibooteditor.cpp" line="450"/>
         <source>Driver</source>
         <translation>Driver</translation>
     </message>
@@ -784,7 +797,7 @@
     </message>
     <message>
         <location filename="../src/form/efibooteditor.ui" line="195"/>
-        <location filename="../src/efibooteditor.cpp" line="452"/>
+        <location filename="../src/efibooteditor.cpp" line="453"/>
         <source>System Preparation</source>
         <translation>Preparação do Sistema</translation>
     </message>
@@ -803,7 +816,7 @@
     </message>
     <message>
         <location filename="../src/form/efibooteditor.ui" line="257"/>
-        <location filename="../src/efibooteditor.cpp" line="455"/>
+        <location filename="../src/efibooteditor.cpp" line="456"/>
         <source>Platform Recovery</source>
         <translation>Recuperação de plataforma</translation>
     </message>
@@ -1481,55 +1494,61 @@
         <translation>Trabalhando…</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="95"/>
+        <location filename="../src/efibooteditor.cpp" line="48"/>
+        <source>&lt;p&gt;&lt;a href=&apos;%1&apos;&gt;Website&lt;/a&gt;&lt;/p&gt;&lt;p&gt;The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.&lt;/p&gt;&lt;p&gt;License: &lt;a href=&apos;https://www.gnu.org/licenses/lgpl.html&apos;&gt;GNU LGPL Version 3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;On Linux uses &lt;a href=&apos;https://github.com/rhboot/efivar&apos;&gt;efivar&lt;/a&gt; for EFI variables access.&lt;/p&gt;&lt;p&gt;Uses Tango Icons as fallback icons.&lt;/p&gt;&lt;p&gt;Free code signing provided by &lt;a href=&apos;https://about.signpath.io/&apos;&gt;SignPath.io&lt;/a&gt;, certificate by &lt;a href=&apos;https://signpath.org/&apos;&gt;SignPath Foundation&lt;/a&gt;.&lt;/p&gt;</source>
+        <extracomment>About dialog details</extracomment>
+        <translation type="unfinished">&lt;p&gt;&lt;a href=&apos;%1&apos;&gt;Website&lt;/a&gt;&lt;/p&gt;&lt;p&gt;O programa é fornecido &quot;NO ESTADO EM QUE SE ENCONTRA&quot;, SEM QUALQUER GARANTIA, INCLUINDO GARANTIAS DE DESIGN, COMERCIALIZAÇÃO E ADEQUAÇÃO A UM FIM ESPECÍFICO.&lt;/p&gt;&lt;p&gt;Licença: &lt;a href=&apos;https://www.gnu.org/licenses/lgpl.html&apos;&gt;GNU LGPL Versão 3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;No Linux, utiliza &lt;a href=&apos;https://github.com/rhboot/efivar&apos;&gt;efivar&lt;/a&gt; para acesso às variáveis EFI.&lt;/p&gt;&lt;p&gt;Utiliza ícones Tango como ícones alternativos.&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/efibooteditor.cpp" line="96"/>
         <source>Undo %1</source>
         <translation>Desfazer %1</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="98"/>
+        <location filename="../src/efibooteditor.cpp" line="99"/>
         <source>Redo %1</source>
         <translation>Refazer %1</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="148"/>
+        <location filename="../src/efibooteditor.cpp" line="149"/>
         <source>Are you sure you want to reload the entries?&lt;br/&gt;ALL of your changes will be lost!</source>
         <translation>Tem certeza de que deseja recarregar as entradas?&lt;br/&gt;Todas as suas alterações serão perdidas!</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="173"/>
+        <location filename="../src/efibooteditor.cpp" line="174"/>
         <source>Are you sure you want to reorder the boot entries?&lt;br/&gt;All indexes will be overwritten!</source>
         <translation>Tem certeza de que deseja reordenar as entradas de inicialização?&lt;br/&gt;Todos os índices serão sobrescritos!</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="232"/>
+        <location filename="../src/efibooteditor.cpp" line="233"/>
         <source>Are you sure you want to save?&lt;br/&gt;Your EFI configuration will be overwritten!</source>
         <translation>Tem certeza de que deseja salvar?&lt;br/&gt;Sua configuração EFI será sobrescrita!</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="241"/>
+        <location filename="../src/efibooteditor.cpp" line="242"/>
         <source>Open boot configuration dump</source>
         <translation>Abrir dump de configuração de inicialização</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="241"/>
-        <location filename="../src/efibooteditor.cpp" line="260"/>
-        <location filename="../src/efibooteditor.cpp" line="298"/>
+        <location filename="../src/efibooteditor.cpp" line="242"/>
+        <location filename="../src/efibooteditor.cpp" line="261"/>
+        <location filename="../src/efibooteditor.cpp" line="299"/>
         <source>JSON documents (*.json)</source>
         <translation>Arquivos JSON (*.json)</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="260"/>
-        <location filename="../src/efibooteditor.cpp" line="265"/>
+        <location filename="../src/efibooteditor.cpp" line="261"/>
+        <location filename="../src/efibooteditor.cpp" line="266"/>
         <source>Save boot configuration dump</source>
         <translation>Salvar dump de configuração de inicialização</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="266"/>
+        <location filename="../src/efibooteditor.cpp" line="267"/>
         <source>Enter filename:</source>
         <translation type="unfinished">Enter filename:</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="298"/>
+        <location filename="../src/efibooteditor.cpp" line="299"/>
         <source>Save raw EFI dump</source>
         <translation>Salvar dump EFI bruto</translation>
     </message>
@@ -1540,23 +1559,17 @@
         <translation>&lt;h1&gt;Editor de Inicialização EFI&lt;/h1&gt;&lt;p&gt;Versão &lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Editor de inicialização para sistemas baseados em (U)EFI.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="48"/>
-        <source>&lt;p&gt;&lt;a href=&apos;%1&apos;&gt;Website&lt;/a&gt;&lt;/p&gt;&lt;p&gt;The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.&lt;/p&gt;&lt;p&gt;License: &lt;a href=&apos;https://www.gnu.org/licenses/lgpl.html&apos;&gt;GNU LGPL Version 3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;On Linux uses &lt;a href=&apos;https://github.com/rhboot/efivar&apos;&gt;efivar&lt;/a&gt; for EFI variables access.&lt;/p&gt;&lt;p&gt;Uses Tango Icons as fallback icons.&lt;/p&gt;</source>
-        <extracomment>About dialog details</extracomment>
-        <translation>&lt;p&gt;&lt;a href=&apos;%1&apos;&gt;Website&lt;/a&gt;&lt;/p&gt;&lt;p&gt;O programa é fornecido &quot;NO ESTADO EM QUE SE ENCONTRA&quot;, SEM QUALQUER GARANTIA, INCLUINDO GARANTIAS DE DESIGN, COMERCIALIZAÇÃO E ADEQUAÇÃO A UM FIM ESPECÍFICO.&lt;/p&gt;&lt;p&gt;Licença: &lt;a href=&apos;https://www.gnu.org/licenses/lgpl.html&apos;&gt;GNU LGPL Versão 3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;No Linux, utiliza &lt;a href=&apos;https://github.com/rhboot/efivar&apos;&gt;efivar&lt;/a&gt; para acesso às variáveis EFI.&lt;/p&gt;&lt;p&gt;Utiliza ícones Tango como ícones alternativos.&lt;/p&gt;</translation>
-    </message>
-    <message>
-        <location filename="../src/efibooteditor.cpp" line="364"/>
+        <location filename="../src/efibooteditor.cpp" line="365"/>
         <source>Reorder %1 entries</source>
         <translation>Reordenar %1 entradas</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="487"/>
+        <location filename="../src/efibooteditor.cpp" line="488"/>
         <source>Are you sure you want to quit?</source>
         <translation>Tem certeza de que deseja sair?</translation>
     </message>
     <message>
-        <location filename="../src/efibooteditor.cpp" line="127"/>
+        <location filename="../src/efibooteditor.cpp" line="128"/>
         <source>EFI support required</source>
         <translation>Suporte EFI necessário</translation>
     </message>
@@ -5437,93 +5450,135 @@ Se SignatureType for 2, este campo contém uma assinatura de 16 bytes.&lt;/p&gt;
     </message>
 </context>
 <context>
-    <name>QObject</name>
-    <message>
-        <location filename="../include/commands.h" line="21"/>
-        <location filename="../include/commands.h" line="66"/>
-        <source>Change %1 to &quot;%2&quot;</source>
-        <translation>Alterar %1 para &quot;%2&quot;</translation>
-    </message>
+    <name>InsertBootEntryCommand</name>
     <message>
         <location filename="../src/commands.cpp" line="35"/>
         <source>Insert %1 entry &quot;%2&quot; at position %3</source>
-        <translation>Insira %1 entrada &quot;%2&quot; na posição %3</translation>
+        <translation type="unfinished">Insira %1 entrada &quot;%2&quot; na posição %3</translation>
+    </message>
+</context>
+<context>
+    <name>InsertBootEntryFilePathCommand</name>
+    <message>
+        <location filename="../src/commands.cpp" line="227"/>
+        <source>Insert %1 entry &quot;%2&quot; file path at position %3</source>
+        <translation type="unfinished">Insira o caminho do arquivo &quot;%2&quot; da entrada %1 na posição %3</translation>
+    </message>
+</context>
+<context>
+    <name>InsertHotKeyCommand</name>
+    <message>
+        <location filename="../src/commands.cpp" line="369"/>
+        <source>Insert %1 entry at position %2</source>
+        <translation type="unfinished">Insira a entrada %1 na posição %2</translation>
     </message>
     <message>
-        <location filename="../src/commands.cpp" line="50"/>
-        <source>Remove %1 entry &quot;%2&quot; from position %3</source>
-        <translation>Remova a entrada %1 &quot;%2&quot; da posição %3</translation>
+        <location filename="../src/commands.cpp" line="369"/>
+        <source>Key</source>
+        <translation type="unfinished">Chave</translation>
     </message>
+</context>
+<context>
+    <name>MoveBootEntryCommand</name>
     <message>
         <location filename="../src/commands.cpp" line="73"/>
         <location filename="../src/commands.cpp" line="116"/>
         <source>Move %1 entry &quot;%2&quot; from position %3 to %4</source>
-        <translation>Mova a entrada %1 &quot;%2&quot; da posição %3 para %4</translation>
+        <translation type="unfinished">Mova a entrada %1 &quot;%2&quot; da posição %3 para %4</translation>
     </message>
+</context>
+<context>
+    <name>MoveBootEntryFilePathCommand</name>
     <message>
-        <location filename="../src/commands.cpp" line="193"/>
-        <location filename="../include/commands.h" line="157"/>
-        <location filename="../include/commands.h" line="198"/>
-        <source>Change %1 entry &quot;%2&quot; %3 to &quot;%4&quot;</source>
-        <translation>Alterar a entrada %1 &quot;%2&quot; %3 para &quot;%4&quot;</translation>
+        <location filename="../src/commands.cpp" line="293"/>
+        <location filename="../src/commands.cpp" line="333"/>
+        <source>Move %1 entry &quot;%2&quot; file path from position %3 to %4</source>
+        <translation type="unfinished">Mova o caminho do arquivo &quot;%2&quot; da entrada %1 da posição %3 para %4</translation>
     </message>
+</context>
+<context>
+    <name>RemoveBootEntryCommand</name>
     <message>
-        <location filename="../src/commands.cpp" line="193"/>
-        <source>Optional data</source>
-        <translation>Dados opcionais</translation>
+        <location filename="../src/commands.cpp" line="50"/>
+        <source>Remove %1 entry &quot;%2&quot; from position %3</source>
+        <translation type="unfinished">Remova a entrada %1 &quot;%2&quot; da posição %3</translation>
     </message>
-    <message>
-        <location filename="../src/commands.cpp" line="227"/>
-        <source>Insert %1 entry &quot;%2&quot; file path at position %3</source>
-        <translation>Insira o caminho do arquivo &quot;%2&quot; da entrada %1 na posição %3</translation>
-    </message>
+</context>
+<context>
+    <name>RemoveBootEntryFilePathCommand</name>
     <message>
         <location filename="../src/commands.cpp" line="242"/>
         <source>Remove %1 entry &quot;%2&quot; file path from position %3</source>
-        <translation>Remover %1 do caminho do arquivo &quot;%2&quot; da posição %3</translation>
+        <translation type="unfinished">Remover %1 do caminho do arquivo &quot;%2&quot; da posição %3</translation>
     </message>
-    <message>
-        <location filename="../src/commands.cpp" line="257"/>
-        <source>Set %1 entry &quot;%2&quot; file path at position %3</source>
-        <translation>Defina o caminho do arquivo &quot;%2&quot; da entrada %1 na posição %3</translation>
-    </message>
-    <message>
-        <location filename="../src/commands.cpp" line="369"/>
-        <source>Insert %1 entry at position %2</source>
-        <translation>Insira a entrada %1 na posição %2</translation>
-    </message>
-    <message>
-        <location filename="../src/commands.cpp" line="369"/>
-        <location filename="../src/commands.cpp" line="384"/>
-        <location filename="../src/commands.cpp" line="399"/>
-        <location filename="../src/commands.cpp" line="438"/>
-        <source>Key</source>
-        <translation>Chave</translation>
-    </message>
+</context>
+<context>
+    <name>RemoveHotKeyCommand</name>
     <message>
         <location filename="../src/commands.cpp" line="384"/>
         <source>Remove %1 entry from position %2</source>
-        <translation>Remova a entrada %1 da posição %2</translation>
+        <translation type="unfinished">Remova a entrada %1 da posição %2</translation>
+    </message>
+    <message>
+        <location filename="../src/commands.cpp" line="384"/>
+        <source>Key</source>
+        <translation type="unfinished">Chave</translation>
+    </message>
+</context>
+<context>
+    <name>SetBootEntryFilePathCommand</name>
+    <message>
+        <location filename="../src/commands.cpp" line="257"/>
+        <source>Set %1 entry &quot;%2&quot; file path at position %3</source>
+        <translation type="unfinished">Defina o caminho do arquivo &quot;%2&quot; da entrada %1 na posição %3</translation>
+    </message>
+</context>
+<context>
+    <name>SetEFIBootDataValueCommand</name>
+    <message>
+        <location filename="../include/commands.h" line="25"/>
+        <location filename="../include/commands.h" line="70"/>
+        <source>Change %1 to &quot;%2&quot;</source>
+        <translation type="unfinished">Alterar %1 para &quot;%2&quot;</translation>
+    </message>
+</context>
+<context>
+    <name>SetEFIBootEntryValueCommand</name>
+    <message>
+        <location filename="../include/commands.h" line="169"/>
+        <location filename="../include/commands.h" line="210"/>
+        <source>Change %1 entry &quot;%2&quot; %3 to &quot;%4&quot;</source>
+        <translation type="unfinished">Alterar a entrada %1 &quot;%2&quot; %3 para &quot;%4&quot;</translation>
+    </message>
+</context>
+<context>
+    <name>SetHotKeyKeysCommand</name>
+    <message>
+        <location filename="../src/commands.cpp" line="399"/>
+        <location filename="../src/commands.cpp" line="438"/>
+        <source>Change %1 entry at position %2 %3 to &quot;%4&quot;</source>
+        <translation type="unfinished">Alterar a entrada %1 na posição %2 %3 para &quot;%4&quot;</translation>
     </message>
     <message>
         <location filename="../src/commands.cpp" line="399"/>
         <location filename="../src/commands.cpp" line="438"/>
-        <location filename="../include/commands.h" line="362"/>
-        <location filename="../include/commands.h" line="403"/>
-        <source>Change %1 entry at position %2 %3 to &quot;%4&quot;</source>
-        <translation>Alterar a entrada %1 na posição %2 %3 para &quot;%4&quot;</translation>
+        <source>Key</source>
+        <translation type="unfinished">Chave</translation>
     </message>
     <message>
         <location filename="../src/commands.cpp" line="399"/>
         <location filename="../src/commands.cpp" line="438"/>
         <source>keys</source>
-        <translation>chaves</translation>
+        <translation type="unfinished">chaves</translation>
     </message>
+</context>
+<context>
+    <name>SetHotKeyValueCommand</name>
     <message>
-        <location filename="../src/commands.cpp" line="293"/>
-        <location filename="../src/commands.cpp" line="333"/>
-        <source>Move %1 entry &quot;%2&quot; file path from position %3 to %4</source>
-        <translation>Mova o caminho do arquivo &quot;%2&quot; da entrada %1 da posição %3 para %4</translation>
+        <location filename="../include/commands.h" line="390"/>
+        <location filename="../include/commands.h" line="431"/>
+        <source>Change %1 entry at position %2 %3 to &quot;%4&quot;</source>
+        <translation type="unfinished">Alterar a entrada %1 na posição %2 %3 para &quot;%4&quot;</translation>
     </message>
 </context>
 </TS>
