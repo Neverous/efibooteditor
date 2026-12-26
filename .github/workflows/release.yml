@@ -177,7 +177,7 @@ jobs:
           organization-id: ${{ secrets.SIGNPATH_ORGANIZATION_ID }}
           output-artifact-directory: dist/
           project-slug: "efibooteditor"
-          signing-policy-slug: "release-signing"
+          signing-policy-slug: "test-signing" # FIXME: switch to "release-signing" once cert is available
           wait-for-completion: true
           wait-for-completion-timeout-in-seconds: 3600
 
@@ -236,7 +236,8 @@ jobs:
 
           function Assert-ValidSignature([string]$Path) {
             $sig = Get-AuthenticodeSignature -FilePath $Path
-            if ($sig.Status -ne 'Valid') {
+            # FIXME: Change to 'Valid' once cert is available
+            if ($sig.Status -ne 'UnknownError') {
               Write-Host "::error::Invalid or missing signature on $Path (Status: $($sig.Status))"
               return $false
             }
@@ -401,6 +402,13 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: release-assets
+          path: dist
+
+      # FIXME: remove once cert is available
+      - name: Download unsigned artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: unsigned-assets
           path: dist
 
       - name: Upload assets to release
