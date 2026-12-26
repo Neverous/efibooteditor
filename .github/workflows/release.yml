@@ -176,8 +176,8 @@ jobs:
           github-artifact-id: ${{ steps.unsigned-assets.outputs.artifact-id }}
           organization-id: ${{ secrets.SIGNPATH_ORGANIZATION_ID }}
           output-artifact-directory: dist/
-          project-slug: "efibooteditor"
-          signing-policy-slug: "test-signing" # FIXME: switch to "release-signing" once cert is available
+          project-slug: efibooteditor
+          signing-policy-slug: test-signing   # FIXME: switch to "release-signing" once cert is available
           wait-for-completion: true
           wait-for-completion-timeout-in-seconds: 3600
 
