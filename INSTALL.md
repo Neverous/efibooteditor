@@ -114,6 +114,11 @@ that the code compiles correctly on various environments, but they should also
 work just fine for normal usage. Just keep in mind they might have some specific
 requirements inherited from the build environment.
 
+### Code Signing
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+See the [Code signing policy](CODESIGN.md) for signing scope, release approval roles, and privacy notes.
+
 ### Rolling development builds (Latest master)
 
 For the absolute latest builds, you can download automated artifacts from GitHub Actions: **[Latest successful builds](https://github.com/Neverous/efibooteditor/actions/workflows/release.yml?query=is%3Asuccess)**

@@ -356,6 +356,7 @@ if(WIN32)
 
     target_link_options(${PROJECT_NAME} PRIVATE
         /MANIFESTUAC:NO
+        /RELEASE
     )
 endif()
 
