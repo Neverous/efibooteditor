@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - uses: cpp-linter/cpp-linter-action@c32c6e4d985df825782c47932a09537e8b3dce34
+      - uses: cpp-linter/cpp-linter-action@943f6047e22ce99ef0980a048f0f43cfc4236f7a
         id: linter
         with:
           version: 22

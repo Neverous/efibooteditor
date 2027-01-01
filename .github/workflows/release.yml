@@ -163,14 +163,14 @@ jobs:
 
       - name: Upload assets for code signing with SignPath
         id: unsigned-assets
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: unsigned-assets
           path: unsigned/*
           retention-days: 1
 
       - name: Sign assets with SignPath
-        uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b
+        uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           github-artifact-id: ${{ steps.unsigned-assets.outputs.artifact-id }}
@@ -187,7 +187,7 @@ jobs:
           subject-path: dist/EFIBootEditor-*
 
       - name: Upload release assets
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: release-assets
           path: dist/*
@@ -412,7 +412,7 @@ jobs:
           path: dist
 
       - name: Upload assets to release
-        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5
         with:
           files: dist/EFIBootEditor-*
           tag_name: ${{ github.ref_name }}
