@@ -383,7 +383,7 @@
     <message>
         <location filename="../src/commands.cpp" line="193"/>
         <source>Change %1 entry &quot;%2&quot; %3 to &quot;%4&quot;</source>
-        <translation type="unfinished">Cambiar %1 apunte «%2» %3 a «%4»</translation>
+        <translation>Cambiar %1 entrada «%2» %3 a «%4»</translation>
     </message>
     <message>
         <location filename="../src/commands.cpp" line="193"/>
@@ -5455,7 +5455,7 @@ Si SignatureType es 2, este campo contiene una firma de 16 bytes.&lt;/p&gt;&lt;/
     <message>
         <location filename="../src/commands.cpp" line="35"/>
         <source>Insert %1 entry &quot;%2&quot; at position %3</source>
-        <translation type="unfinished">Insertar %1 apunte «%2» en posición %3</translation>
+        <translation>Insertar %1 entrada «%2» en posición %3</translation>
     </message>
 </context>
 <context>
@@ -5463,7 +5463,7 @@ Si SignatureType es 2, este campo contiene una firma de 16 bytes.&lt;/p&gt;&lt;/
     <message>
         <location filename="../src/commands.cpp" line="227"/>
         <source>Insert %1 entry &quot;%2&quot; file path at position %3</source>
-        <translation type="unfinished">Insertar %1 apunte «%2» de ruta del archivo en la posición %3</translation>
+        <translation>Insertar %1 entrada «%2» de ruta de archivo en la posición %3</translation>
     </message>
 </context>
 <context>
@@ -5471,7 +5471,7 @@ Si SignatureType es 2, este campo contiene una firma de 16 bytes.&lt;/p&gt;&lt;/
     <message>
         <location filename="../src/commands.cpp" line="369"/>
         <source>Insert %1 entry at position %2</source>
-        <translation type="unfinished">Insertar %1 apunte en la posición %2</translation>
+        <translation>Insertar %1 entrada en la posición %2</translation>
     </message>
     <message>
         <location filename="../src/commands.cpp" line="369"/>
@@ -5485,7 +5485,7 @@ Si SignatureType es 2, este campo contiene una firma de 16 bytes.&lt;/p&gt;&lt;/
         <location filename="../src/commands.cpp" line="73"/>
         <location filename="../src/commands.cpp" line="116"/>
         <source>Move %1 entry &quot;%2&quot; from position %3 to %4</source>
-        <translation type="unfinished">Mover %1 apunte «%2» desde posición %3 a %4</translation>
+        <translation>Mover %1 apunte «%2» desde la posición %3 a la %4</translation>
     </message>
 </context>
 <context>
@@ -5494,7 +5494,7 @@ Si SignatureType es 2, este campo contiene una firma de 16 bytes.&lt;/p&gt;&lt;/
         <location filename="../src/commands.cpp" line="293"/>
         <location filename="../src/commands.cpp" line="333"/>
         <source>Move %1 entry &quot;%2&quot; file path from position %3 to %4</source>
-        <translation type="unfinished">Mover %1 apunte «%2» ruta del archivo desde posición %3 a %4</translation>
+        <translation>Mover %1 entrada «%2» de ruta de archivo desde la posición %3 a la %4</translation>
     </message>
 </context>
 <context>
@@ -5502,7 +5502,7 @@ Si SignatureType es 2, este campo contiene una firma de 16 bytes.&lt;/p&gt;&lt;/
     <message>
         <location filename="../src/commands.cpp" line="50"/>
         <source>Remove %1 entry &quot;%2&quot; from position %3</source>
-        <translation type="unfinished">Quitar %1 apunte «%2» desde posición %3</translation>
+        <translation>Quitar %1 entrada «%2» de la posición %3</translation>
     </message>
 </context>
 <context>
@@ -5510,7 +5510,7 @@ Si SignatureType es 2, este campo contiene una firma de 16 bytes.&lt;/p&gt;&lt;/
     <message>
         <location filename="../src/commands.cpp" line="242"/>
         <source>Remove %1 entry &quot;%2&quot; file path from position %3</source>
-        <translation type="unfinished">Quitar %1 apunte «%2» ruta del archivo de la posición %3</translation>
+        <translation>Quitar %1 entrada «%2» de ruta de archivo de la posición %3</translation>
     </message>
 </context>
 <context>
@@ -5518,7 +5518,7 @@ Si SignatureType es 2, este campo contiene una firma de 16 bytes.&lt;/p&gt;&lt;/
     <message>
         <location filename="../src/commands.cpp" line="384"/>
         <source>Remove %1 entry from position %2</source>
-        <translation type="unfinished">Eliminar %1 apunte desde posición %2</translation>
+        <translation>Eliminar %1 entrada de la posición %2</translation>
     </message>
     <message>
         <location filename="../src/commands.cpp" line="384"/>
@@ -5531,7 +5531,7 @@ Si SignatureType es 2, este campo contiene una firma de 16 bytes.&lt;/p&gt;&lt;/
     <message>
         <location filename="../src/commands.cpp" line="257"/>
         <source>Set %1 entry &quot;%2&quot; file path at position %3</source>
-        <translation type="unfinished">Establecer %1 apunte «%2» ruta del archivo en la posición %3</translation>
+        <translation>Establecer %1 entrada «%2» de ruta de archivo en la posición %3</translation>
     </message>
 </context>
 <context>
@@ -5549,7 +5549,7 @@ Si SignatureType es 2, este campo contiene una firma de 16 bytes.&lt;/p&gt;&lt;/
         <location filename="../include/commands.h" line="169"/>
         <location filename="../include/commands.h" line="210"/>
         <source>Change %1 entry &quot;%2&quot; %3 to &quot;%4&quot;</source>
-        <translation type="unfinished">Cambiar %1 apunte «%2» %3 a «%4»</translation>
+        <translation>Cambiar %1 entrada «%2» %3 a «%4»</translation>
     </message>
 </context>
 <context>
@@ -5558,7 +5558,7 @@ Si SignatureType es 2, este campo contiene una firma de 16 bytes.&lt;/p&gt;&lt;/
         <location filename="../src/commands.cpp" line="399"/>
         <location filename="../src/commands.cpp" line="438"/>
         <source>Change %1 entry at position %2 %3 to &quot;%4&quot;</source>
-        <translation type="unfinished">Cambiar %1 apunte en la posición %2 %3 a «%4»</translation>
+        <translation>Cambiar %1 entrada en la posición %2 %3 a «%4»</translation>
     </message>
     <message>
         <location filename="../src/commands.cpp" line="399"/>
@@ -5579,7 +5579,7 @@ Si SignatureType es 2, este campo contiene una firma de 16 bytes.&lt;/p&gt;&lt;/
         <location filename="../include/commands.h" line="390"/>
         <location filename="../include/commands.h" line="431"/>
         <source>Change %1 entry at position %2 %3 to &quot;%4&quot;</source>
-        <translation type="unfinished">Cambiar %1 apunte en la posición %2 %3 a «%4»</translation>
+        <translation>Cambiar %1 entrada en la posición %2 %3 a «%4»</translation>
     </message>
 </context>
 </TS>

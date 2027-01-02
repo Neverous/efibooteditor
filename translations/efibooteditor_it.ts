@@ -383,12 +383,12 @@
     <message>
         <location filename="../src/commands.cpp" line="193"/>
         <source>Change %1 entry &quot;%2&quot; %3 to &quot;%4&quot;</source>
-        <translation type="unfinished">Modifica la voce %1 &apos;%2&apos; &apos;%3&apos; in &apos;%4&apos;</translation>
+        <translation>Modifica la voce %1 &apos;%2&apos; &apos;%3&apos; in &apos;%4&apos;</translation>
     </message>
     <message>
         <location filename="../src/commands.cpp" line="193"/>
         <source>Optional data</source>
-        <translation type="unfinished">Dati opzionali</translation>
+        <translation>Dati opzionali</translation>
     </message>
 </context>
 <context>
@@ -1492,7 +1492,7 @@
         <location filename="../src/efibooteditor.cpp" line="48"/>
         <source>&lt;p&gt;&lt;a href=&apos;%1&apos;&gt;Website&lt;/a&gt;&lt;/p&gt;&lt;p&gt;The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.&lt;/p&gt;&lt;p&gt;License: &lt;a href=&apos;https://www.gnu.org/licenses/lgpl.html&apos;&gt;GNU LGPL Version 3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;On Linux uses &lt;a href=&apos;https://github.com/rhboot/efivar&apos;&gt;efivar&lt;/a&gt; for EFI variables access.&lt;/p&gt;&lt;p&gt;Uses Tango Icons as fallback icons.&lt;/p&gt;&lt;p&gt;Free code signing provided by &lt;a href=&apos;https://about.signpath.io/&apos;&gt;SignPath.io&lt;/a&gt;, certificate by &lt;a href=&apos;https://signpath.org/&apos;&gt;SignPath Foundation&lt;/a&gt;.&lt;/p&gt;</source>
         <extracomment>About dialog details</extracomment>
-        <translation type="unfinished">&lt;p&gt;&lt;a href=&apos;%1&apos;&gt;Website&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Il programma è fornito COSÌ COM&apos;È SENZA GARANZIE DI ALCUN TIPO, COMPRESA LA GARANZIA DI DESIGN, COMMERCIABILITÀ E IDONEITÀ PER UNO SCOPO PARTICOLARE.&lt;/p&gt;&lt;p&gt;Licenza: &lt;a href=&apos;https://www.gnu.org/licenses/lgpl.html&apos;&gt;GNU LGPL Versione 3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Per l&apos;accesso alle variabili EFI In Linux usa &lt;a href=&apos;https://github.com/rhboot/efivar&apos;&gt;efivar&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;Usa le icone di Tango come icone di riserva.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;&lt;a href=&apos;%1&apos;&gt;Website&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Il programma è fornito COSÌ COM&apos;È SENZA GARANZIE DI ALCUN TIPO, COMPRESA LA GARANZIA DI DESIGN, COMMERCIABILITÀ E IDONEITÀ PER UNO SCOPO PARTICOLARE.&lt;/p&gt;&lt;p&gt;Licenza: &lt;a href=&apos;https://www.gnu.org/licenses/lgpl.html&apos;&gt;GNU LGPL Versione 3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Per l&apos;accesso alle variabili EFI In Linux usa &lt;a href=&apos;https://github.com/rhboot/efivar&apos;&gt;efivar&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;Usa le icone di Tango come icone di riserva.&lt;/p&gt;&lt;p&gt;Firma codice gratuita fornita da &lt;a href=&apos;https://about.signpath.io/&apos;&gt;SignPath.io&lt;/a&gt;, certificato da &lt;a href=&apos;https://signpath.org/&apos;&gt;SignPath Foundation&lt;/a&gt;.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/efibooteditor.cpp" line="96"/>
@@ -5454,7 +5454,7 @@ Se SignatureType è 2, questo campo contiene una firma a 16 byte.&lt;/p&gt;&lt;/
     <message>
         <location filename="../src/commands.cpp" line="35"/>
         <source>Insert %1 entry &quot;%2&quot; at position %3</source>
-        <translation type="unfinished">Inserisci %1 voce &apos;%2&apos; alla posizione &apos;%3&apos;</translation>
+        <translation>Inserisci %1 voce &apos;%2&apos; alla posizione &apos;%3&apos;</translation>
     </message>
 </context>
 <context>
@@ -5462,7 +5462,7 @@ Se SignatureType è 2, questo campo contiene una firma a 16 byte.&lt;/p&gt;&lt;/
     <message>
         <location filename="../src/commands.cpp" line="227"/>
         <source>Insert %1 entry &quot;%2&quot; file path at position %3</source>
-        <translation type="unfinished">Inserisci %1 voce &apos;%2&apos; percorso file alla posizione &apos;%3&apos;</translation>
+        <translation>Inserisci %1 voce &apos;%2&apos; percorso file alla posizione &apos;%3&apos;</translation>
     </message>
 </context>
 <context>
@@ -5470,12 +5470,12 @@ Se SignatureType è 2, questo campo contiene una firma a 16 byte.&lt;/p&gt;&lt;/
     <message>
         <location filename="../src/commands.cpp" line="369"/>
         <source>Insert %1 entry at position %2</source>
-        <translation type="unfinished">Inserisci voce %1 nella posizione %2</translation>
+        <translation>Inserisci voce %1 nella posizione %2</translation>
     </message>
     <message>
         <location filename="../src/commands.cpp" line="369"/>
         <source>Key</source>
-        <translation type="unfinished">Tasto</translation>
+        <translation>Tasto</translation>
     </message>
 </context>
 <context>
@@ -5484,7 +5484,7 @@ Se SignatureType è 2, questo campo contiene una firma a 16 byte.&lt;/p&gt;&lt;/
         <location filename="../src/commands.cpp" line="73"/>
         <location filename="../src/commands.cpp" line="116"/>
         <source>Move %1 entry &quot;%2&quot; from position %3 to %4</source>
-        <translation type="unfinished">Sposta %1 voce &apos;%2&apos; dalla posizione &apos;%3&apos; alla &apos;%4&apos;</translation>
+        <translation>Sposta %1 voce &apos;%2&apos; dalla posizione &apos;%3&apos; alla &apos;%4&apos;</translation>
     </message>
 </context>
 <context>
@@ -5493,7 +5493,7 @@ Se SignatureType è 2, questo campo contiene una firma a 16 byte.&lt;/p&gt;&lt;/
         <location filename="../src/commands.cpp" line="293"/>
         <location filename="../src/commands.cpp" line="333"/>
         <source>Move %1 entry &quot;%2&quot; file path from position %3 to %4</source>
-        <translation type="unfinished">Sposta percorso del file voce %1 &apos;%2&apos; dalla posizione &apos;%3&apos; alla &apos;%4&apos;</translation>
+        <translation>Sposta percorso file voce %1 &apos;%2&apos; dalla posizione &apos;%3&apos; alla &apos;%4&apos;</translation>
     </message>
 </context>
 <context>
@@ -5501,7 +5501,7 @@ Se SignatureType è 2, questo campo contiene una firma a 16 byte.&lt;/p&gt;&lt;/
     <message>
         <location filename="../src/commands.cpp" line="50"/>
         <source>Remove %1 entry &quot;%2&quot; from position %3</source>
-        <translation type="unfinished">Rimuovi %1 voce &quot;%2&quot; dalla posizione %3</translation>
+        <translation>Rimuovi %1 voce &quot;%2&quot; dalla posizione %3</translation>
     </message>
 </context>
 <context>
@@ -5509,7 +5509,7 @@ Se SignatureType è 2, questo campo contiene una firma a 16 byte.&lt;/p&gt;&lt;/
     <message>
         <location filename="../src/commands.cpp" line="242"/>
         <source>Remove %1 entry &quot;%2&quot; file path from position %3</source>
-        <translation type="unfinished">Rimuovi voce %1 percorso file &quot;%2&quot; dalla posizione %3</translation>
+        <translation>Rimuovi voce %1 percorso file &quot;%2&quot; dalla posizione %3</translation>
     </message>
 </context>
 <context>
@@ -5517,12 +5517,12 @@ Se SignatureType è 2, questo campo contiene una firma a 16 byte.&lt;/p&gt;&lt;/
     <message>
         <location filename="../src/commands.cpp" line="384"/>
         <source>Remove %1 entry from position %2</source>
-        <translation type="unfinished">Rimuovi voce %1 dalla posizione %2</translation>
+        <translation>Rimuovi voce %1 dalla posizione %2</translation>
     </message>
     <message>
         <location filename="../src/commands.cpp" line="384"/>
         <source>Key</source>
-        <translation type="unfinished">Tasto</translation>
+        <translation>Tasto</translation>
     </message>
 </context>
 <context>
@@ -5530,7 +5530,7 @@ Se SignatureType è 2, questo campo contiene una firma a 16 byte.&lt;/p&gt;&lt;/
     <message>
         <location filename="../src/commands.cpp" line="257"/>
         <source>Set %1 entry &quot;%2&quot; file path at position %3</source>
-        <translation type="unfinished">Imposta percorso file &quot;%2&quot; voce %1 alla posizione %3</translation>
+        <translation>Imposta percorso file &apos;%2&apos; voce %1 alla posizione %3</translation>
     </message>
 </context>
 <context>
@@ -5539,7 +5539,7 @@ Se SignatureType è 2, questo campo contiene una firma a 16 byte.&lt;/p&gt;&lt;/
         <location filename="../include/commands.h" line="25"/>
         <location filename="../include/commands.h" line="70"/>
         <source>Change %1 to &quot;%2&quot;</source>
-        <translation type="unfinished">Modifica &apos;%1&apos; in &apos;%2&apos;</translation>
+        <translation>Modifica &apos;%1&apos; in &apos;%2&apos;</translation>
     </message>
 </context>
 <context>
@@ -5548,7 +5548,7 @@ Se SignatureType è 2, questo campo contiene una firma a 16 byte.&lt;/p&gt;&lt;/
         <location filename="../include/commands.h" line="169"/>
         <location filename="../include/commands.h" line="210"/>
         <source>Change %1 entry &quot;%2&quot; %3 to &quot;%4&quot;</source>
-        <translation type="unfinished">Modifica la voce %1 &apos;%2&apos; &apos;%3&apos; in &apos;%4&apos;</translation>
+        <translation>Modifica la voce %1 &apos;%2&apos; &apos;%3&apos; in &apos;%4&apos;</translation>
     </message>
 </context>
 <context>
@@ -5557,19 +5557,19 @@ Se SignatureType è 2, questo campo contiene una firma a 16 byte.&lt;/p&gt;&lt;/
         <location filename="../src/commands.cpp" line="399"/>
         <location filename="../src/commands.cpp" line="438"/>
         <source>Change %1 entry at position %2 %3 to &quot;%4&quot;</source>
-        <translation type="unfinished">Modifica voce %1 nella posizione %2 %3 in &quot;%4&quot;</translation>
+        <translation>Modifica voce %1 nella posizione %2 %3 in &quot;%4&quot;</translation>
     </message>
     <message>
         <location filename="../src/commands.cpp" line="399"/>
         <location filename="../src/commands.cpp" line="438"/>
         <source>Key</source>
-        <translation type="unfinished">Tasto</translation>
+        <translation>Tasto</translation>
     </message>
     <message>
         <location filename="../src/commands.cpp" line="399"/>
         <location filename="../src/commands.cpp" line="438"/>
         <source>keys</source>
-        <translation type="unfinished">tasti</translation>
+        <translation>tasti</translation>
     </message>
 </context>
 <context>
@@ -5578,7 +5578,7 @@ Se SignatureType è 2, questo campo contiene una firma a 16 byte.&lt;/p&gt;&lt;/
         <location filename="../include/commands.h" line="390"/>
         <location filename="../include/commands.h" line="431"/>
         <source>Change %1 entry at position %2 %3 to &quot;%4&quot;</source>
-        <translation type="unfinished">Modifica voce %1 nella posizione %2 %3 in &quot;%4&quot;</translation>
+        <translation>Modifica voce %1 nella posizione %2 %3 in &apos;%4&apos;</translation>
     </message>
 </context>
 </TS>
