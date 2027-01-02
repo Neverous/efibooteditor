@@ -383,7 +383,7 @@
     <message>
         <location filename="../src/commands.cpp" line="193"/>
         <source>Change %1 entry &quot;%2&quot; %3 to &quot;%4&quot;</source>
-        <translation type="unfinished">%1 エントリ &quot;%2&quot; %3 を &quot;%4&quot; に変更</translation>
+        <translation>%1 エントリ &quot;%2&quot; %3 を &quot;%4&quot; に変更</translation>
     </message>
     <message>
         <location filename="../src/commands.cpp" line="193"/>
@@ -1497,7 +1497,7 @@
         <location filename="../src/efibooteditor.cpp" line="48"/>
         <source>&lt;p&gt;&lt;a href=&apos;%1&apos;&gt;Website&lt;/a&gt;&lt;/p&gt;&lt;p&gt;The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.&lt;/p&gt;&lt;p&gt;License: &lt;a href=&apos;https://www.gnu.org/licenses/lgpl.html&apos;&gt;GNU LGPL Version 3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;On Linux uses &lt;a href=&apos;https://github.com/rhboot/efivar&apos;&gt;efivar&lt;/a&gt; for EFI variables access.&lt;/p&gt;&lt;p&gt;Uses Tango Icons as fallback icons.&lt;/p&gt;&lt;p&gt;Free code signing provided by &lt;a href=&apos;https://about.signpath.io/&apos;&gt;SignPath.io&lt;/a&gt;, certificate by &lt;a href=&apos;https://signpath.org/&apos;&gt;SignPath Foundation&lt;/a&gt;.&lt;/p&gt;</source>
         <extracomment>About dialog details</extracomment>
-        <translation type="unfinished">&lt;p&gt;&lt;a href=&apos;%1&apos;&gt;Website&lt;/a&gt;&lt;/p&gt;&lt;p&gt;このプログラムは現状のまま提供され、デザイン、商品性、特定目的への適合性に対する保証を含め、いかなる種類の保証も行われません。&lt;/p&gt;&lt;p&gt;ライセンス : &lt;a href=&apos;https://www.gnu.org/licenses/lgpl.html&apos;&gt;GNU LGPL Version 3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Linux では、EFI 変数アクセスに &lt;a href=&apos;https://github.com/rhboot/efivar&apos;&gt;efivar&lt;/a&gt; を使用します。&lt;/p&gt;&lt;p&gt;フォールバック アイコンとして Tango アイコンを使用します。&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;&lt;a href=&apos;%1&apos;&gt;ウェブサイト&lt;/a&gt;&lt;/p&gt;&lt;p&gt;本プログラムは「現状のまま」で提供され、設計の保証、商品性、特定目的への適合性を含め、いかなる種類の保証も行いません。&lt;/p&gt;&lt;p&gt;ライセンス: &lt;a href=&apos;https://www.gnu.org/licenses/lgpl.html&apos;&gt;GNU LGPL バージョン 3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Linux では EFI 変数へのアクセスに &lt;a href=&apos;https://github.com/rhboot/efivar&apos;&gt;efivar&lt;/a&gt; を使用しています。&lt;/p&gt;&lt;p&gt;フォールバックアイコンとして Tango Icons を使用しています。&lt;/p&gt;&lt;p&gt;無料のコード署名は &lt;a href=&apos;https://about.signpath.io/&apos;&gt;SignPath.io&lt;/a&gt; によって提供され、証明書は &lt;a href=&apos;https://signpath.org/&apos;&gt;SignPath Foundation&lt;/a&gt; によるものです。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/efibooteditor.cpp" line="96"/>
@@ -5454,7 +5454,7 @@ SignatureType が 2 の場合、このフィールドには 16 バイトの署�
     <message>
         <location filename="../src/commands.cpp" line="35"/>
         <source>Insert %1 entry &quot;%2&quot; at position %3</source>
-        <translation type="unfinished">%1 エントリ &quot;%2&quot; を位置 %3 に挿入</translation>
+        <translation>%1 エントリ &quot;%2&quot; を位置 %3 に挿入</translation>
     </message>
 </context>
 <context>
@@ -5462,7 +5462,7 @@ SignatureType が 2 の場合、このフィールドには 16 バイトの署�
     <message>
         <location filename="../src/commands.cpp" line="227"/>
         <source>Insert %1 entry &quot;%2&quot; file path at position %3</source>
-        <translation type="unfinished">%1 エントリ &quot;%2&quot; ファイルパスを位置 %3 に挿入</translation>
+        <translation>%1 エントリ &quot;%2&quot; ファイルパスを位置 %3 に挿入</translation>
     </message>
 </context>
 <context>
@@ -5470,12 +5470,12 @@ SignatureType が 2 の場合、このフィールドには 16 バイトの署�
     <message>
         <location filename="../src/commands.cpp" line="369"/>
         <source>Insert %1 entry at position %2</source>
-        <translation type="unfinished">位置 %2 に %1 エントリを挿入</translation>
+        <translation>%1 エントリを位置 %2 に挿入</translation>
     </message>
     <message>
         <location filename="../src/commands.cpp" line="369"/>
         <source>Key</source>
-        <translation type="unfinished">キー</translation>
+        <translation>キー</translation>
     </message>
 </context>
 <context>
@@ -5484,7 +5484,7 @@ SignatureType が 2 の場合、このフィールドには 16 バイトの署�
         <location filename="../src/commands.cpp" line="73"/>
         <location filename="../src/commands.cpp" line="116"/>
         <source>Move %1 entry &quot;%2&quot; from position %3 to %4</source>
-        <translation type="unfinished">%1 エントリ &quot;%2&quot; を位置 %3 から %4 に移動</translation>
+        <translation>%1 エントリ &quot;%2&quot; を位置 %3 から %4 に移動</translation>
     </message>
 </context>
 <context>
@@ -5493,7 +5493,7 @@ SignatureType が 2 の場合、このフィールドには 16 バイトの署�
         <location filename="../src/commands.cpp" line="293"/>
         <location filename="../src/commands.cpp" line="333"/>
         <source>Move %1 entry &quot;%2&quot; file path from position %3 to %4</source>
-        <translation type="unfinished">%1 エントリ &quot;%2&quot; ファイルパスを位置 %3 から %4 に移動</translation>
+        <translation>%1 エントリ &quot;%2&quot; ファイルパスを位置 %3 から %4 に移動</translation>
     </message>
 </context>
 <context>
@@ -5501,7 +5501,7 @@ SignatureType が 2 の場合、このフィールドには 16 バイトの署�
     <message>
         <location filename="../src/commands.cpp" line="50"/>
         <source>Remove %1 entry &quot;%2&quot; from position %3</source>
-        <translation type="unfinished">位置 %3 から %1 エントリ &quot;%2&quot; を削除</translation>
+        <translation>%1 エントリ &quot;%2&quot; を位置 %3 から削除</translation>
     </message>
 </context>
 <context>
@@ -5509,7 +5509,7 @@ SignatureType が 2 の場合、このフィールドには 16 バイトの署�
     <message>
         <location filename="../src/commands.cpp" line="242"/>
         <source>Remove %1 entry &quot;%2&quot; file path from position %3</source>
-        <translation type="unfinished">位置 %3 から %1 エントリ &quot;%2&quot; ファイル パスを削除</translation>
+        <translation>%1 エントリ &quot;%2&quot; ファイル パスを位置 %3 から 削除</translation>
     </message>
 </context>
 <context>
@@ -5517,12 +5517,12 @@ SignatureType が 2 の場合、このフィールドには 16 バイトの署�
     <message>
         <location filename="../src/commands.cpp" line="384"/>
         <source>Remove %1 entry from position %2</source>
-        <translation type="unfinished">位置 %2 から %1 エントリを削除</translation>
+        <translation>%1 エントリを位置 %2 から 削除</translation>
     </message>
     <message>
         <location filename="../src/commands.cpp" line="384"/>
         <source>Key</source>
-        <translation type="unfinished">キー</translation>
+        <translation>キー</translation>
     </message>
 </context>
 <context>
@@ -5530,7 +5530,7 @@ SignatureType が 2 の場合、このフィールドには 16 バイトの署�
     <message>
         <location filename="../src/commands.cpp" line="257"/>
         <source>Set %1 entry &quot;%2&quot; file path at position %3</source>
-        <translation type="unfinished">%1 エントリ &quot;%2&quot; ファイルパスを位置 %3 に設定</translation>
+        <translation>%1 エントリ &quot;%2&quot; ファイルパスを位置 %3 に設定</translation>
     </message>
 </context>
 <context>
@@ -5539,7 +5539,7 @@ SignatureType が 2 の場合、このフィールドには 16 バイトの署�
         <location filename="../include/commands.h" line="25"/>
         <location filename="../include/commands.h" line="70"/>
         <source>Change %1 to &quot;%2&quot;</source>
-        <translation type="unfinished">%1 を &quot;%2&quot; に変更</translation>
+        <translation>%1 を &quot;%2&quot; に変更</translation>
     </message>
 </context>
 <context>
@@ -5548,7 +5548,7 @@ SignatureType が 2 の場合、このフィールドには 16 バイトの署�
         <location filename="../include/commands.h" line="169"/>
         <location filename="../include/commands.h" line="210"/>
         <source>Change %1 entry &quot;%2&quot; %3 to &quot;%4&quot;</source>
-        <translation type="unfinished">%1 エントリ &quot;%2&quot; %3 を &quot;%4&quot; に変更</translation>
+        <translation>%1 エントリ &quot;%2&quot; %3 を &quot;%4&quot; に変更</translation>
     </message>
 </context>
 <context>
@@ -5557,19 +5557,19 @@ SignatureType が 2 の場合、このフィールドには 16 バイトの署�
         <location filename="../src/commands.cpp" line="399"/>
         <location filename="../src/commands.cpp" line="438"/>
         <source>Change %1 entry at position %2 %3 to &quot;%4&quot;</source>
-        <translation type="unfinished">位置 %2 %3 の %1 エントリを &quot;%4&quot; に変更</translation>
+        <translation>%1 エントリを位置 %2 %3 の &quot;%4&quot; に変更</translation>
     </message>
     <message>
         <location filename="../src/commands.cpp" line="399"/>
         <location filename="../src/commands.cpp" line="438"/>
         <source>Key</source>
-        <translation type="unfinished">キー</translation>
+        <translation>キー</translation>
     </message>
     <message>
         <location filename="../src/commands.cpp" line="399"/>
         <location filename="../src/commands.cpp" line="438"/>
         <source>keys</source>
-        <translation type="unfinished">キー</translation>
+        <translation>キー</translation>
     </message>
 </context>
 <context>
@@ -5578,7 +5578,7 @@ SignatureType が 2 の場合、このフィールドには 16 バイトの署�
         <location filename="../include/commands.h" line="390"/>
         <location filename="../include/commands.h" line="431"/>
         <source>Change %1 entry at position %2 %3 to &quot;%4&quot;</source>
-        <translation type="unfinished">位置 %2 %3 の %1 エントリを &quot;%4&quot; に変更</translation>
+        <translation>%1 エントリを位置 %2 %3 の &quot;%4&quot; に変更</translation>
     </message>
 </context>
 </TS>
